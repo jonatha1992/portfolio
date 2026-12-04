@@ -1,5 +1,8 @@
 # Portfolio — Jonathan Correa
 
+## Versión 1.0.5 — 2026-12-04
+- Celular actualizado a +54 9 11 3251-6970. Publicación por el desplegador de Control Apps tras promover dev → test → main.
+
 ## Stack
 - React 19 + TypeScript + Vite 7
 - Tailwind CSS v4 (`@tailwindcss/typography`)
