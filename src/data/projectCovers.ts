@@ -12,7 +12,7 @@ export function toProjectSlug(title: string): string {
 export const projectCovers: Record<string, string> = {
   'certihash': '/assets/projects/certihash.webp',
   'control-apps': '/assets/projects/control-apps.webp',
-  'entre-lineas': '/assets/projects/entre-lineas.webp',
+  'un-pais-mejor': '/assets/projects/entre-lineas.webp',
   'expenses-tracker': '/assets/projects/expenses-tracker.webp',
   'home-server': '/assets/projects/home-server.webp',
   'huellitas-felices': '/assets/projects/huellitas-felices.webp',

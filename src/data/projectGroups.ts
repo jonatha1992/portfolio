@@ -31,7 +31,7 @@ export const projectGroupByTitle: Readonly<Record<string, ProjectGroupId>> = {
   'Showroom Isabella — Tienda de Ropa Online': 'web',
   'Portfolio Tecnico - Jonathan Correa': 'web',
   'Neon Designs - Carteles de Neón LED': 'web',
-  'Entre Líneas': 'web',
+  'Un País Mejor': 'web',
   'Huellitas Felices': 'sistemas',
   'Sentinel Compliance Engine - Corvux AML Dashboard': 'sistemas',
   'Dashboard de Operaciones de Seguridad': 'sistemas',

@@ -1,5 +1,9 @@
 # Portfolio — Jonathan Correa
 
+## Versión 1.0.6 — Actualización de marca — 2026-12-04
+- La ficha de noticias se llama Un País Mejor y enlaza a https://unpaismejor.tecnofusion.dev. El título y enlace se actualizan en el documento existente de Firestore; el alt deriva del título.
+- Se reutilizan la portada `entre-lineas.webp`, el transformador y la clasificación actuales, sin cambios de diseño, consultas ni dependencias.
+
 ## Versión 1.0.5 — 2026-12-04
 - Celular actualizado a +54 9 11 3251-6970. Publicación por el desplegador de Control Apps tras promover dev → test → main.
 

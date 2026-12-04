@@ -10,7 +10,7 @@ const PUBLIC_DIR = path.resolve(import.meta.dirname, '..', 'public')
 const EXPECTED_COVERED_TITLES = [
   'CertiHash',
   'Control Apps',
-  'Entre Líneas',
+  'Un País Mejor',
   'Expenses Tracker',
   'Home Server',
   'Huellitas Felices',
