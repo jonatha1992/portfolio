@@ -157,7 +157,7 @@ export const profileContentEs: ProfileContent = {
     },
   ],
   contact: {
-    email: 'jonathancorrea291292@hotmail.com',
+    email: 'jonathan.correa@outlook.com.ar',
     phone: '+54 9 11 5991-0666',
     location: 'Buenos Aires, Argentina',
     availabilityNote: 'Respondo rápido por LinkedIn y correo electrónico.',
