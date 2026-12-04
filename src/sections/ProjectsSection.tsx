@@ -11,7 +11,7 @@ import { getTechIcon } from '../icons/techIcons'
 import { groupProjects } from '../data/projectGroups'
 import ProjectCard from '../components/common/ProjectCard'
 
-import { getPortfolioProjectsFromFirebase } from '../services/firebase'
+import { getPortfolioProjects } from '../services/projects'
 
 type ProjectsSectionProps = {
   projects: ProfileContent['projects']
@@ -94,9 +94,7 @@ function resolveMarkdownResourceUrl(rawUrl: string | undefined, baseUrl: string)
   }
 }
 
-const ProjectsSection = ({ projects, externalInfo, copy, locale }: ProjectsSectionProps) => {
-  const [firebaseProjects, setFirebaseProjects] = useState<Project[]>([])
-  const [isLoading, setIsLoading] = useState(externalInfo.enabled)
+const ProjectsSection = ({ copy, locale }: ProjectsSectionProps) => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [readmeProject, setReadmeProject] = useState<Project | null>(null)
   const [readmeContent, setReadmeContent] = useState('')
@@ -104,22 +102,6 @@ const ProjectsSection = ({ projects, externalInfo, copy, locale }: ProjectsSecti
   const [isReadmeLoading, setIsReadmeLoading] = useState(false)
   const [readmeError, setReadmeError] = useState<string | null>(null)
 
-  useEffect(() => {
-
-    if (externalInfo.enabled) {
-      setIsLoading(true)
-      getPortfolioProjectsFromFirebase(locale)
-        .then((fetchedProjects) => {
-          setFirebaseProjects(fetchedProjects)
-        })
-        .catch((error) => {
-          console.error('Failed to fetch Firebase projects:', error)
-        })
-        .finally(() => {
-          setIsLoading(false)
-        })
-    }
-  }, [externalInfo.enabled, locale])
 
   useEffect(() => {
     if (!selectedProject && !readmeProject) {
@@ -247,9 +229,7 @@ const ProjectsSection = ({ projects, externalInfo, copy, locale }: ProjectsSecti
     }
   }, [locale, readmeProject])
 
-  // Use Firebase projects if enabled and loaded, otherwise use static projects
-  const displayProjects = externalInfo.enabled && firebaseProjects.length > 0 ? firebaseProjects : projects
-  const [integrationBefore, integrationAfter = ''] = copy.integrationDescription.split('{bucket}')
+  const displayProjects = getPortfolioProjects(locale)
 
 
   const closeProjectModal = () => {
@@ -291,13 +271,7 @@ const ProjectsSection = ({ projects, externalInfo, copy, locale }: ProjectsSecti
         title={copy.title}
         description={copy.description}
       />
-      {!isLoading && externalInfo.enabled && firebaseProjects.length === 0 && <p role="status">{locale === 'es' ? 'No se pudo cargar el catálogo completo. Se muestra la selección local de proyectos.' : 'The full catalog could not be loaded. Showing the local project selection.'}</p>}
-      {isLoading ? (
-        <div className="project-loading" role="status">
-          <span>{copy.loadingLabel}</span>
-          <div className="project-grid" aria-hidden="true">{[0, 1, 2].map((key) => <div className="project-skeleton" key={key}><span /><span /><span /></div>)}</div>
-        </div>
-      ) : (
+
       <div className="project-catalog">
         <nav className="project-index" aria-label={locale === 'es' ? 'Tipos de trabajo' : 'Types of work'}>
           {groups.map((group) => <a key={group.id} href={`#grupo-${group.id}`}>{group.title}<span>{group.projects.length}</span></a>)}
@@ -310,17 +284,6 @@ const ProjectsSection = ({ projects, externalInfo, copy, locale }: ProjectsSecti
           </section>
         ))}
       </div>
-      )}
-      {!externalInfo.enabled && (
-        <div className="rounded-2xl border border-dashed border-neutral-300 bg-neutral-100/80 p-3 text-sm text-slate-700 dark:border-slate-600 dark:bg-surface/70 dark:text-slate-200">
-          <p className="font-semibold text-slate-800 dark:text-slate-100">{copy.integrationTitle}</p>
-          <p className="mt-1 text-slate-600 dark:text-slate-300">
-            {integrationBefore}
-            <code className="text-xs text-primary-dark dark:text-primary-light">{externalInfo.bucketPath}</code>
-            {integrationAfter}
-          </p>
-        </div>
-      )}
       {selectedProject && (
         <div
           className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 p-4"

@@ -1,5 +1,12 @@
 # Portfolio — Jonathan Correa
 
+## Catálogo estático desde Control Apps — 2026-12-04
+- `prebuild` ejecuta `scripts/sync-projects.mjs`: GET `/v1/projects?destino=portfolio&idioma=es|en`, paginación completa y plazo global de 5 s; `CONTROL_APPS_PUBLIC_URL` configura el host. Si falta, falla o el contrato está vacío/inválido, avisa y conserva los bytes del snapshot.
+- `src/data/projects.json`: 28 proyectos de la fuente de Control Apps, contrastados mediante GET público a Firestore. Textos, tecnologías, demo y repositorio provienen de la fuente; no se escribe Firestore. La fuente histórica sólo tiene ES: se conserva ese texto en EN hasta recibir traducciones de la API, sin inventarlas.
+- `src/services/projects.ts` adapta el snapshot sin requests de catálogo en el navegador. Conserva estados/README históricos en `presentation` y reutiliza portadas reales de `public/assets/projects/` ante el Storage inaccesible. Formularios y asistente sin cambios.
+- Se elimina el lector REST y sus overrides locales: el snapshot conserva literalmente los tres resúmenes ES/EN visibles en producción (Tecnofusion, Portfolio y Sentinel), sin inventar traducciones. El orden inicial reproduce el orden histórico por segundos de creación, incluyendo empates estables; títulos sin espacios exteriores. La API puede actualizar textos y orden en el siguiente build.
+- Tests de contrato, paginación ES/EN, atomicidad, URL insegura, HTTP, JSON roto, red y timeout con fetch simulado.
+
 ## Versión 1.0.6 — Actualización de marca — 2026-12-04
 - La ficha de noticias se llama Un País Mejor y enlaza a https://unpaismejor.tecnofusion.dev. El título y enlace se actualizan en el documento existente de Firestore; el alt deriva del título.
 - Se reutilizan la portada `entre-lineas.webp`, el transformador y la clasificación actuales, sin cambios de diseño, consultas ni dependencias.
@@ -10,7 +17,7 @@
 ## Stack
 - React 19 + TypeScript + Vite 7
 - Tailwind CSS v4 (`@tailwindcss/typography`)
-- Datos de proyectos en vivo desde Firestore REST (`tecnofuision-it/projects`, solo lectura; fallback local en `src/data/content.*.ts`)
+- Datos de proyectos en build-time desde Control Apps, con respaldo commiteado `src/data/projects.json`; sin Firestore runtime
 - Tests unitarios con Node Test Runner (`node --experimental-strip-types --test`)
 
 ## Estructura
@@ -20,7 +27,7 @@
 - `src/components/common/`: `ProjectCard`, `SectionHeader`, `Pill`
 - `src/data/`: contenido bilingüe (`content.es.ts`, `content.en.ts`), portadas (`projectCovers.ts`), agrupación por tipo de trabajo (`projectGroups.ts`) y tipos (`types.ts`)
 - `src/hooks/`: `useTheme`, `useScrollReveal`
-- `src/services/firebase.ts`: lectura REST de Firestore y normalización a `Project`
+- `src/services/projects.ts`: adaptación del snapshot público a `Project`
 - `tests/projectGroups.test.mjs`: pruebas de clasificación y orden de grupos
 
 ## Comandos
