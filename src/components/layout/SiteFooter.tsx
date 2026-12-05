@@ -52,7 +52,7 @@ const SiteFooter = ({ name, socials, note, linkLabels }: SiteFooterProps) => (
       </div>
     </div>
     <p className="mt-5 text-center text-xs text-slate-400 dark:text-slate-500">
-      Hecho por <a href="https://tecnofusion.dev" target="_blank" rel="noopener noreferrer" className="hover:underline">tecnofusion.dev</a>
+      Hecho por <a href="https://tecnofusion.dev" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 align-middle hover:underline"><img src="/tecnofusion-mark.svg" alt="" width="24" height="24" />tecnofusion.dev</a>
     </p>
   </footer>
 )
