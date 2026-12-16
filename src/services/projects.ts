@@ -1,12 +1,13 @@
 import snapshot from '../data/projects.json'
-import { projectCovers, toProjectSlug } from '../data/projectCovers'
+import { illustrativeCoverSlugs, projectCovers, toProjectSlug } from '../data/projectCovers'
 import type { Locale, Project } from '../data/types'
 
 export function getPortfolioProjects(locale: Locale): Project[] {
   return snapshot.projects[locale].map((project) => {
     const metadata = snapshot.presentation[project.id as keyof typeof snapshot.presentation]
     const remoteImage = project.capturas.find((url) => !url.includes('firebasestorage.googleapis.com'))
-    const image = projectCovers[toProjectSlug(project.titulo)] ?? remoteImage
+    const slug = toProjectSlug(project.titulo)
+    const image = projectCovers[slug] ?? remoteImage
     return {
       title: project.titulo,
       role: project.rol || (locale === 'es' ? 'Proyecto' : 'Project'),
@@ -19,7 +20,7 @@ export function getPortfolioProjects(locale: Locale): Project[] {
       status: metadata?.status || undefined,
       readmeUrl: metadata?.readmeUrl || undefined,
       hasReadme: metadata?.hasReadme,
-      media: image ? { type: 'image', src: image, alt: project.titulo } : undefined,
+      media: image ? { type: 'image', src: image, alt: project.titulo, illustrative: illustrativeCoverSlugs.has(slug) } : undefined,
     }
   })
 }

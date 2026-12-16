@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.7] - 2026-12-16
+
+### Changed
+- Rediseño completo (DESIGN.md): escenario dividido con captura fija del proyecto activo, 6 proyectos destacados y el resto en lista compacta, experiencia antes del catálogo, un solo bloque de contacto, escala tipográfica compacta y español por defecto.
+- Portadas ilustrativas generadas con IA para 12 proyectos sin captura.
+- Se eliminan Cronología, Logros, Artículos «Próximamente» y el modo oscuro; el chat queda como botón compacto que no tapa contenido.
+- Footer con versión servida (VersionBadge).
+
 ## [1.0.6] - 2026-12-04
 
 ### Changed

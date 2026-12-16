@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonathan Correa · Full stack y data engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f9fa;
+  --surface: #ecf0f2;
+  --surface-2: #dfe6ea;
+  --ink: #1f3038;
+  --muted: #4f5e66;
+  --accent: #0d7480;
+  --accent-ink: #ffffff;
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+  --step-name: clamp(3rem, 1.6rem + 5.4vw, 6.25rem);
+  --gutter: clamp(20px, 4vw, 64px);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Work Sans", system-ui, sans-serif;
+  font-size: var(--step-body);
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.page { display: grid; grid-template-columns: 46fr 54fr; min-height: 100svh; }
+
+/* Escenario fijo: la captura del proyecto activo */
+.stage {
+  position: sticky; top: 0; height: 100svh;
+  background: var(--surface);
+  display: grid; grid-template-rows: 1fr auto;
+  overflow: hidden;
+}
+.stage { grid-template-rows: 1fr; align-content: center; }
+.stage-frame { position: relative; margin: 0 var(--gutter); aspect-ratio: 16 / 10; align-self: center; background: var(--surface-2); }
+.stage-frame img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: top center;
+  opacity: 0; transition: opacity 600ms ease;
+}
+.stage-frame img.is-active { opacity: 1; }
+.stage-caption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 18px var(--gutter) 22px;
+  font-size: var(--step-small); color: var(--muted);
+}
+.stage-caption strong { color: var(--ink); font-weight: 500; }
+
+/* Columna de lectura */
+.read { padding: 0 var(--gutter) 0; max-width: 760px; }
+.bar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; gap: 28px;
+  min-height: 72px; background: var(--bg);
+}
+.bar .mark { font-weight: 600; text-decoration: none; margin-right: auto; padding: 10px 0; }
+.bar nav { display: flex; gap: 4px; }
+.bar nav a { text-decoration: none; color: var(--muted); padding: 12px 10px; font-size: var(--step-small); }
+.bar nav a:hover { color: var(--ink); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px;
+  font: inherit; font-weight: 500; font-size: 1rem; text-decoration: none;
+  background: var(--accent); color: var(--accent-ink); border: 0;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn--quiet { background: var(--surface-2); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: #0a5f69; }
+  .btn--quiet:hover { background: var(--surface-2); }
+}
+
+.hero { padding: clamp(48px, 12vh, 140px) 0 clamp(72px, 12vh, 140px); }
+.hero h1 {
+  font-size: clamp(2.75rem, 1.5rem + 4.4vw, 5.25rem); font-weight: 400;
+  letter-spacing: -0.035em; line-height: 0.98;
+}
+.hero .role { font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem); font-weight: 500; letter-spacing: -0.015em; line-height: 1.25; margin-top: 22px; max-width: 26ch; }
+.hero .lede { margin-top: 18px; max-width: 46ch; color: var(--ink); }
+.hero .status { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: var(--step-small); color: var(--muted); }
+.hero .status { font-size: 1rem; color: var(--ink); }
+.hero .status b { color: var(--accent); font-weight: 600; }
+.actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+section { padding-bottom: clamp(96px, 14vh, 180px); }
+h2 { font-size: var(--step-head); font-weight: 300; letter-spacing: -0.03em; line-height: 1.02; }
+.intro { margin-top: 16px; max-width: 46ch; color: var(--muted); }
+
+/* Lista activa de proyectos */
+.work-list { list-style: none; padding: 0; margin-top: 40px; }
+.work-item { padding: 22px 0 26px; }
+.work-item + .work-item { border-top: 0; }
+.work-item .row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.work-item { padding-left: 20px; box-shadow: inset 3px 0 0 transparent; transition: box-shadow 200ms ease; }
+.work-item h3 { font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.015em; color: var(--ink); }
+.work-item .meta { font-size: var(--step-small); color: var(--muted); white-space: nowrap; }
+.work-item p { margin-top: 8px; max-width: 52ch; }
+.work-item .stack { margin-top: 8px; font-size: 0.9375rem; color: var(--muted); }
+.work-item .links { margin-top: 10px; display: flex; gap: 6px 18px; flex-wrap: wrap; }
+.work-item .links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-underline-offset: 4px; }
+.work-item.is-active { box-shadow: inset 3px 0 0 var(--accent); }
+.work-item.is-active h3 { color: var(--accent); }
+.work-item .shot { display: none; }
+.all-link { display: inline-flex; align-items: center; min-height: 48px; margin-top: 18px; font-weight: 500; text-underline-offset: 4px; }
+
+/* Experiencia */
+.job { margin-top: 40px; display: grid; grid-template-columns: 9rem 1fr; gap: 8px 28px; }
+.job .when { font-size: var(--step-small); color: var(--muted); padding-top: 6px; }
+.job h3 { font-size: var(--step-lead); font-weight: 400; letter-spacing: -0.015em; }
+.job .org { color: var(--muted); }
+.job ul { margin-top: 14px; padding-left: 1.1em; }
+.job li + li { margin-top: 8px; }
+
+/* Stack */
+.stack-table { margin-top: 36px; display: grid; grid-template-columns: 9rem 1fr; gap: 14px 28px; }
+.stack-table dt { font-size: var(--step-small); color: var(--muted); padding-top: 3px; }
+.stack-table dd { margin: 0; }
+
+/* Contacto */
+.contact { background: var(--surface); margin: 0 calc(var(--gutter) * -1); padding: clamp(72px, 12vh, 140px) var(--gutter); }
+.contact .prompt { font-size: var(--step-lead); font-weight: 500; max-width: 26ch; }
+.contact .prompt { line-height: 1.3; }
+.contact .prompt span { color: var(--muted); display: block; margin-bottom: 4px; }
+.contact .mail {
+  display: inline-block; margin-top: 28px; font-size: clamp(1.25rem, 0.9rem + 1.6vw, 2.25rem);
+  font-weight: 400; letter-spacing: -0.02em; text-underline-offset: 6px; word-break: break-word;
+}
+.contact dl { margin-top: 40px; display: grid; grid-template-columns: 9rem 1fr; gap: 10px 28px; }
+.contact dt { font-size: var(--step-small); color: var(--muted); padding-top: 3px; }
+.contact dd { margin: 0; }
+.contact dd a { display: inline-flex; min-height: 44px; align-items: center; text-underline-offset: 4px; }
+.contact dl { row-gap: 0; }
+
+footer { padding: 40px 0 48px; font-size: var(--step-small); color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* Entradas */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+  .reveal.is-in { opacity: 1; transform: none; }
+}
+.no-js .reveal { opacity: 1; transform: none; }
+
+/* Celular: el escenario desaparece y cada proyecto lleva su captura */
+@media (max-width: 960px) {
+  .page { grid-template-columns: 1fr; }
+  .stage { display: none; }
+  .read { max-width: none; }
+  .bar { gap: 8px; }
+  .bar nav a { padding: 12px 8px; }
+  .work-item { padding-left: 0; box-shadow: none; }
+  .work-item.is-active h3 { color: var(--ink); }
+  .work-item .shot { display: block; aspect-ratio: 16 / 10; width: 100%; object-fit: contain; margin-bottom: 16px; background: var(--surface); }
+  .work-item .row { flex-direction: column; gap: 2px; }
+  .job, .stack-table, .contact dl { grid-template-columns: 1fr; gap: 4px; }
+  .stack-table dd { margin-bottom: 14px; }
+  .contact dd { margin-bottom: 8px; }
+}
+@media (max-width: 420px) {
+  .bar nav a:nth-child(3) { display: none; }
+  .actions .btn { flex: 1 1 100%; }
+}
+</style>
+</head>
+<body class="no-js">
+<div class="page">
+  <aside class="stage" aria-hidden="true">
+    <div class="stage-frame" id="stage"></div>
+    <div class="stage-caption"><strong id="stage-title">MatchAnalyzer</strong><span id="stage-note">matchanalyzer.com.ar</span></div>
+  </aside>
+
+  <main class="read">
+    <header class="bar">
+      <a class="mark" href="#top">Jonathan Correa</a>
+      <nav aria-label="Secciones">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <div class="hero" id="top">
+      <h1 class="reveal">Jonathan Correa</h1>
+      <p class="role reveal">Full stack y data engineer. Python, React y bases de datos.</p>
+      <p class="lede reveal">Desde 2015 desarrollo sistemas para la Policía de Seguridad Aeroportuaria. En paralelo construyo y mantengo productos propios que hoy están en producción.</p>
+      <p class="status reveal"><b>Disponible para trabajo remoto</b><span>Buenos Aires, Argentina · UTC−3</span></p>
+      <div class="actions reveal">
+        <a class="btn" href="/cv-jonathan-correa.pdf">Descargar CV</a>
+        <a class="btn btn--quiet" href="https://www.linkedin.com/in/jonathan-gabriel-correa-9a2091218/">LinkedIn</a>
+        <a class="btn btn--quiet" href="https://github.com/jonatha1992">GitHub</a>
+      </div>
+    </div>
+
+    <section id="proyectos" aria-labelledby="t-proyectos">
+      <h2 id="t-proyectos" class="reveal">Proyectos en producción</h2>
+      <p class="intro reveal">Seis que muestran cómo trabajo, de la base de datos a la pantalla.</p>
+      <ol class="work-list" id="work"></ol>
+      <a class="all-link" href="#todos">Ver los 28 proyectos</a>
+    </section>
+
+    <section id="experiencia" aria-labelledby="t-exp">
+      <h2 id="t-exp" class="reveal">Experiencia</h2>
+      <div class="job reveal">
+        <div class="when">2015 — hoy</div>
+        <div>
+          <h3>Desarrollador full stack y data engineer</h3>
+          <p class="org">Policía de Seguridad Aeroportuaria</p>
+          <ul>
+            <li>Automatizo procesos y reportes operativos con Python: lo que llevaba horas pasó a minutos.</li>
+            <li>Diseño pipelines de datos y APIs (Django, FastAPI) con frontends en React.</li>
+            <li>Desarrollé GestorCOC, el sistema de inventario CCTV y trazabilidad de evidencia fílmica.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="when">2019 — hoy</div>
+        <div>
+          <h3>Ingeniería en Sistemas Informáticos</h3>
+          <p class="org">Universidad Abierta Interamericana · 4.º año · título intermedio de Analista Programador</p>
+        </div>
+      </div>
+      <div class="job reveal">
+        <div class="when">2021</div>
+        <div>
+          <h3>Microsoft Certified: Data Analyst Associate</h3>
+          <p class="org">Microsoft</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" aria-labelledby="t-stack">
+      <h2 id="t-stack" class="reveal">Con qué trabajo</h2>
+      <dl class="stack-table reveal">
+        <dt>Lenguajes</dt><dd>Python, TypeScript, C#, SQL</dd>
+        <dt>Backend</dt><dd>Django, FastAPI, Node.js, .NET</dd>
+        <dt>Frontend</dt><dd>React, Next.js, Tailwind CSS</dd>
+        <dt>Datos</dt><dd>PostgreSQL, SQL Server, Pandas, Airflow, Power BI</dd>
+        <dt>ML</dt><dd>scikit-learn, TensorFlow, LightGBM, OpenCV</dd>
+        <dt>Infra</dt><dd>Docker, Firebase, GitHub Actions, Linux</dd>
+      </dl>
+    </section>
+
+    <section class="contact" id="contacto" aria-labelledby="t-contacto">
+      <h2 id="t-contacto" class="prompt reveal"><span>¿Tenés un puesto o un proyecto?</span>Escribime y te respondo en el día.</h2>
+      <a class="mail reveal" href="mailto:jonathan.correa@outlook.com.ar">jonathan.correa@outlook.com.ar</a>
+      <dl class="reveal">
+        <dt>Teléfono</dt><dd><a href="tel:+5491132516970">+54 9 11 3251-6970</a></dd>
+        <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/jonathan-gabriel-correa-9a2091218/">Perfil de LinkedIn</a></dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/jonatha1992">jonatha1992</a></dd>
+      </dl>
+    </section>
+
+    <footer>
+      <span>© 2026 Jonathan Correa</span>
+      <span>Hecho con React y Firebase</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+document.body.classList.remove('no-js');
+const P = '../../public/assets/projects/';
+const IA = '../../.agents/covers-ia/';
+const projects = [
+  { t: 'MatchAnalyzer', meta: 'Producto propio · 2025', img: P + 'matchanalyzer.webp', note: 'matchanalyzer.com.ar',
+    d: 'Predicciones de fútbol con modelos de machine learning, combinadas diarias y suscripción paga con Mercado Pago.',
+    s: 'React · Django REST · PostgreSQL · LightGBM · Docker', links: [['Ver sitio', 'https://matchanalyzer.com.ar'], ['Código', 'https://github.com/jonatha1992']] },
+  { t: 'Control Apps', meta: 'Herramienta interna · 2026', img: P + 'control-apps.webp', note: 'Panel de despliegues',
+    d: 'Panel que centraliza mis apps: estado, tareas, despliegues por rama y login único para todas.',
+    s: 'Node.js · Express · SQLite · React · Docker', links: [['Código', 'https://github.com/jonatha1992']] },
+  { t: 'KINETIQ PRO', meta: 'Producto propio · 2026', img: P + 'kinetiq-pro.webp', note: 'App de entrenamiento',
+    d: 'App de entrenamiento para gimnasios: rutinas, progreso y panel para el entrenador.',
+    s: 'React · Vite · Firebase · Cloud Functions', links: [['Código', 'https://github.com/jonatha1992']] },
+  { t: 'Huellitas Felices', meta: 'Cliente · 2026', img: P + 'huellitas-felices.webp', note: 'Turnos con seña',
+    d: 'Turnos online para una peluquería canina, con seña por Mercado Pago y panel de administración.',
+    s: 'JavaScript · Firebase · Cloud Functions', links: [['Código', 'https://github.com/jonatha1992']] },
+  { t: 'PayAlert', meta: 'En desarrollo', img: IA + 'payalert-saas.jpg', note: 'Imagen ilustrativa',
+    d: 'SaaS multi-negocio que avisa en tiempo real los cobros de Mercado Pago y Ualá y ordena la caja del día.',
+    s: 'Next.js · Supabase · TypeScript', links: [['Código', 'https://github.com/jonatha1992/payalert']] },
+  { t: 'GestorCOC', meta: 'PSA · en desarrollo', img: IA + 'gestorcoc-v2-0.jpg', note: 'Imagen ilustrativa',
+    d: 'Inventario de cámaras CCTV y trazabilidad forense de registros fílmicos para centros de operaciones.',
+    s: 'Python · Django REST · React', links: [['Código', 'https://github.com/jonatha1992/gestorcoc']] },
+];
+const stage = document.getElementById('stage');
+const list = document.getElementById('work');
+projects.forEach((p, i) => {
+  const img = document.createElement('img');
+  img.src = p.img; img.alt = ''; img.width = 1200; img.height = 750;
+  if (i) img.loading = 'lazy';
+  stage.append(img);
+  const li = document.createElement('li');
+  li.className = 'work-item reveal';
+  li.innerHTML = `<img class="shot" src="${p.img}" alt="Captura de ${p.t}" width="1200" height="750" loading="lazy">
+    <div class="row"><h3>${p.t}</h3><span class="meta">${p.meta}</span></div>
+    <p>${p.d}</p><p class="stack">${p.s}</p>
+    <div class="links">${p.links.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}</div>`;
+  list.append(li);
+});
+const shots = [...stage.children];
+const items = [...list.children];
+function activate(i) {
+  shots.forEach((s, j) => s.classList.toggle('is-active', i === j));
+  items.forEach((s, j) => s.classList.toggle('is-active', i === j));
+  document.getElementById('stage-title').textContent = projects[i].t;
+  document.getElementById('stage-note').textContent = projects[i].note;
+}
+activate(0);
+const band = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) activate(items.indexOf(e.target)); });
+}, { rootMargin: '-45% 0px -45% 0px' });
+items.forEach((it, i) => {
+  band.observe(it);
+  it.addEventListener('pointerenter', () => activate(i));
+  it.addEventListener('focusin', () => activate(i));
+});
+const seen = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); seen.unobserve(e.target); } });
+}, { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = `${(i % 4) * 70}ms`; seen.observe(el); });
+</script>
+</body>
+</html>

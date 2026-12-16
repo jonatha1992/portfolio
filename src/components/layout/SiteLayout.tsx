@@ -1,36 +1,25 @@
 import type { ReactNode } from 'react'
-import { useScrollReveal } from '../../hooks/useScrollReveal'
 import SiteFooter from './SiteFooter'
 import SiteHeader, { type NavItem } from './SiteHeader'
 
 type SiteLayoutProps = {
   children: ReactNode
+  stage: ReactNode
   navItems: NavItem[]
   name: string
-  headline: string
-  socials: {
-    linkedin?: string
-    github?: string
-    cv?: string
-  }
-  footerNote: string
-  footerLinkLabels: {
-    linkedin: string
-    github: string
-    cv: string
-  }
+  copy: { skipLabel: string; navLabel: string; madeBy: string }
 }
 
-const SiteLayout = ({ children, navItems, name, headline, socials, footerNote, footerLinkLabels }: SiteLayoutProps) => {
-  const revealRef = useScrollReveal<HTMLElement>(children)
-  return (
-    <div className="site-shell">
-      <a className="skip-link" href="#contenido">Saltar al contenido</a>
-      <SiteHeader navItems={navItems} name={name} headline={headline} />
-      <main id="contenido" ref={revealRef} className="page-content">{children}</main>
-      <SiteFooter name={name} socials={socials} note={footerNote} linkLabels={footerLinkLabels} />
+const SiteLayout = ({ children, stage, navItems, name, copy }: SiteLayoutProps) => (
+  <div className="page">
+    <a className="skip-link" href="#contenido">{copy.skipLabel}</a>
+    {stage}
+    <div className="read">
+      <SiteHeader navItems={navItems} name={name} navLabel={copy.navLabel} />
+      <main id="contenido">{children}</main>
+      <SiteFooter name={name} madeBy={copy.madeBy} />
     </div>
-  )
-}
+  </div>
+)
 
 export default SiteLayout

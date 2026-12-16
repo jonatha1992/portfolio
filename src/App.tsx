@@ -1,64 +1,46 @@
+import { useMemo, useState } from 'react'
 import SiteLayout from './components/layout/SiteLayout'
 import PortfolioAgentChat from './components/chat/PortfolioAgentChat'
-import ArticlesSection from './sections/ArticlesSection'
+import ProjectStage from './components/projects/ProjectStage'
 import ContactSection from './sections/ContactSection'
-import EducationSection from './sections/EducationSection'
 import ExperienceSection from './sections/ExperienceSection'
 import HeroSection from './sections/HeroSection'
 import ProjectsSection from './sections/ProjectsSection'
 import SkillsSection from './sections/SkillsSection'
-import TimelineSection from './sections/TimelineSection'
-import AchievementsSection from './sections/AchievementsSection'
+import { splitFeatured } from './data/projectPresentation'
+import { getPortfolioProjects } from './services/projects'
 import { useLocale } from './context/LocaleContext'
 
 function App() {
   const { content, ui, locale } = useLocale()
-  const {
-    personal,
-    contact,
-    socials,
-    skills,
-    projects,
-    achievements,
-    experience,
-    education,
-    certifications,
-    articles,
-    timeline,
-    externalSources,
-  } = content
+  const { personal, contact, socials, skills, experience, education, certifications } = content
+  const [active, setActive] = useState(0)
+  const { featured, rest } = useMemo(() => splitFeatured(getPortfolioProjects(locale)), [locale])
 
   return (
     <>
       <SiteLayout
         navItems={ui.navigation}
         name={personal.name}
-        headline={personal.headline}
-        socials={socials}
-        footerNote={ui.footer.note}
-        footerLinkLabels={{
-          linkedin: ui.sections.contact.linkedinLabel,
-          github: ui.sections.contact.githubLabel,
-          cv: ui.sections.contact.cvLabel,
-        }}
+        copy={ui.layout}
+        stage={<ProjectStage projects={featured} active={active} copy={ui.sections.projects} />}
       >
-        <HeroSection personal={personal} contact={contact} socials={socials} copy={ui.hero} />
+        <HeroSection personal={personal} socials={socials} copy={ui.hero} />
         <ProjectsSection
-          projects={projects}
-          externalInfo={externalSources.projectsFromFirebase}
+          featured={featured}
+          rest={rest}
           copy={ui.sections.projects}
           locale={locale}
+          active={active}
+          onActive={setActive}
         />
-        <SkillsSection skills={skills} copy={ui.sections.skills} />
-        <AchievementsSection achievements={achievements} copy={ui.sections.achievements} />
-        <ExperienceSection experience={experience} copy={ui.sections.experience} />
-        <EducationSection
+        <ExperienceSection
+          experience={experience}
           education={education}
           certifications={certifications}
-          copy={ui.sections.education}
+          copy={ui.sections.experience}
         />
-        <TimelineSection timeline={timeline} copy={ui.sections.timeline} />
-        <ArticlesSection articles={articles} copy={ui.sections.articles} />
+        <SkillsSection skills={skills} copy={ui.sections.skills} />
         <ContactSection contact={contact} socials={socials} copy={ui.sections.contact} />
       </SiteLayout>
       <PortfolioAgentChat locale={locale} content={content} copy={ui.chatAgent} />

@@ -24,8 +24,7 @@ const getInitialLocale = (): Locale => {
   if (stored === 'es' || stored === 'en') {
     return stored
   }
-  const browserLanguage = window.navigator.language.toLowerCase()
-  return browserLanguage.startsWith('en') ? 'en' : 'es'
+  return 'es'
 }
 
 type LocaleProviderProps = {

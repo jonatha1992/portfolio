@@ -1,15 +1,6 @@
 import type { Locale } from '../data/types'
-import type { TimelineItem } from '../data/types'
 
 export type NavCopy = { id: string; label: string }
-
-export type SectionCopy = {
-  eyebrow: string
-  title: string
-  description: string
-}
-
-export type TimelineLabels = Record<TimelineItem['type'], string>
 
 export type UiCopy = {
   navigation: NavCopy[]
@@ -28,46 +19,41 @@ export type UiCopy = {
     quickPrompts: string[]
   }
   hero: {
-    availabilityLabel: string
-    mailCta: string
     linkedinCta: string
     githubCta: string
     cvCta: string
   }
+  layout: {
+    skipLabel: string
+    navLabel: string
+    madeBy: string
+  }
   sections: {
-    skills: SectionCopy
-    projects: SectionCopy & {
-      integrationTitle: string
-      integrationDescription: string
+    projects: {
+      title: string
+      description: string
       codeCta: string
       liveCta: string
-      readmeCta: string
-      closeModalLabel: string
-      statusLabel: string
-      loadingLabel: string
+      statusProduction: string
+      statusDevelopment: string
+      showAllLabel: string
+      hideAllLabel: string
+      illustrativeNote: string
     }
-    achievements: SectionCopy
-    experience: SectionCopy
-    education: SectionCopy & {
-      educationHeading: string
-      certificationsHeading: string
-    }
-    timeline: SectionCopy & { badges: TimelineLabels }
-    articles: SectionCopy & { upcomingLabel: string; readMoreLabel: string }
-    contact: SectionCopy & {
-      directHeading: string
-      emailLabel: string
+    experience: { title: string }
+    skills: { title: string }
+    contact: {
+      question: string
       phoneLabel: string
-      whatsappLabel: string
-      locationLabel: string
-      networksHeading: string
       linkedinLabel: string
+      linkedinLinkText: string
       githubLabel: string
       cvLabel: string
     }
   }
   footer: {
-    note: string
+    updateLabel: string
+    updatingLabel: string
   }
 }
 

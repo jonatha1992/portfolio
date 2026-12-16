@@ -110,7 +110,7 @@ function getHrefFromToken(token: string): string | null {
 function getLinkClassName(isUser: boolean): string {
   return isUser
     ? 'font-semibold underline decoration-white/80 underline-offset-2'
-    : 'font-semibold underline underline-offset-2 text-primary-dark dark:text-primary-light'
+    : 'font-semibold underline underline-offset-2 text-primary-dark'
 }
 
 function renderInlineContent(content: string, isUser: boolean, keyPrefix: string): ReactNode[] {
@@ -195,7 +195,7 @@ function renderInlineContent(content: string, isUser: boolean, keyPrefix: string
 function renderChatMessageContent(content: string, isUser: boolean): ReactNode {
   const linkClassName = isUser
     ? 'marker:text-white/80'
-    : 'marker:text-primary-dark dark:marker:text-primary-light'
+    : 'marker:text-primary-dark'
   const lines = content.split('\n')
   const blocks: ReactNode[] = []
   const pendingListItems: string[] = []
@@ -362,35 +362,35 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex max-h-[90vh] w-[min(95vw,390px)] flex-col items-end gap-2.5">
+    <div className={`fixed bottom-4 right-4 z-50 flex max-h-[90vh] flex-col items-end gap-2.5 ${isOpen ? 'w-[min(95vw,390px)]' : ''}`}>
       {!isOpen && (
         <button
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label={copy.openLabel}
-          className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 shadow-md transition hover:bg-neutral-50 hover:text-slate-900 dark:border-slate-700 dark:bg-surface dark:text-slate-200 dark:hover:bg-slate-700/60 dark:hover:text-white"
+          className="inline-flex h-12 w-12 items-center justify-center gap-2 rounded-none bg-neutral-200 text-sm min-[961px]:h-11 min-[961px]:w-auto min-[961px]:px-4 font-medium text-neutral-900 transition hover:bg-neutral-300 active:scale-[0.97]"
         >
-          <ChatBubbleLeftRightIcon className="h-4 w-4 text-slate-500 dark:text-slate-400" />
-          <span>{copy.openLabel}</span>
+          <ChatBubbleLeftRightIcon className="h-5 w-5" />
+          <span className="hidden min-[961px]:inline">{copy.openLabel}</span>
         </button>
       )}
 
       {isOpen && (
-        <section className="flex h-[min(74vh,600px)] w-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-xl dark:border-slate-800 dark:bg-surface">
-          <header className="flex items-start justify-between gap-3 border-b border-neutral-200 bg-neutral-50 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-800/60">
+        <section className="flex h-[min(74vh,600px)] w-full flex-col overflow-hidden rounded-none border border-neutral-200 bg-white">
+          <header className="flex items-start justify-between gap-3 border-b border-neutral-200 bg-neutral-50 px-3.5 py-2.5">
             <div className="min-w-0 space-y-0.5">
-              <p className="flex items-center gap-2 font-display text-sm font-semibold text-slate-900 dark:text-white">
-                <SparklesIcon className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+              <p className="flex items-center gap-2 font-display text-sm font-semibold text-slate-900">
+                <SparklesIcon className="h-4 w-4 text-slate-500" />
                 {copy.title}
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">{copy.subtitle}</p>
+              <p className="text-xs text-slate-500">{copy.subtitle}</p>
             </div>
             <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={resetChat}
                 aria-label={copy.clearLabel}
-                className="rounded-lg p-1.5 text-slate-500 transition hover:bg-white/80 hover:text-primary dark:text-slate-300 dark:hover:bg-slate-700"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-none text-slate-500 transition hover:bg-white/80 hover:text-primary"
               >
                 <ArrowPathIcon className="h-5 w-5" />
               </button>
@@ -398,7 +398,7 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label={copy.closeLabel}
-                className="rounded-lg p-1.5 text-slate-500 transition hover:bg-white/80 hover:text-primary dark:text-slate-300 dark:hover:bg-slate-700"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-none text-slate-500 transition hover:bg-white/80 hover:text-primary"
               >
                 <XMarkIcon className="h-5 w-5" />
               </button>
@@ -414,7 +414,7 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
                       key={prompt}
                       type="button"
                       onClick={() => handleQuickPrompt(prompt)}
-                      className="rounded-md border border-neutral-200 bg-neutral-100 px-2.5 py-1 text-xs text-slate-600 transition hover:bg-neutral-200 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+                      className="min-h-11 rounded-none border border-neutral-200 bg-neutral-100 px-3 text-xs text-slate-600 transition hover:bg-neutral-200 hover:text-slate-900"
                     >
                       {prompt}
                     </button>
@@ -428,10 +428,10 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
                   className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
-                    className={`max-w-[86%] rounded-2xl px-3 py-2 text-sm ${
+                    className={`max-w-[86%] rounded-none px-3 py-2 text-sm ${
                       message.role === 'user'
-                        ? 'rounded-br-md bg-primary text-white'
-                        : 'rounded-bl-md border border-neutral-300 bg-neutral-50 text-slate-700 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100'
+                        ? 'rounded-none bg-primary text-white'
+                        : 'rounded-none border border-neutral-300 bg-neutral-50 text-slate-700'
                     }`}
                   >
                     {renderChatMessageContent(message.content, message.role === 'user')}
@@ -441,7 +441,7 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
 
               {isLoading && (
                 <div className="flex justify-start">
-                  <p className="max-w-[86%] rounded-2xl rounded-bl-md border border-neutral-300 bg-neutral-50 px-3 py-2 text-sm text-slate-500 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  <p className="max-w-[86%] rounded-none border border-neutral-300 bg-neutral-50 px-3 py-2 text-sm text-slate-500">
                     {copy.loadingLabel}
                   </p>
                 </div>
@@ -452,19 +452,19 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
 
             <form
               onSubmit={handleSubmit}
-              className="border-t border-neutral-300 bg-white p-2.5 dark:border-slate-700 dark:bg-surface"
+              className="border-t border-neutral-300 bg-white p-2.5"
             >
               <div className="flex items-center gap-2">
                 <input
                   value={inputValue}
                   onChange={(event) => setInputValue(event.target.value)}
                   placeholder={copy.placeholder}
-                  className="h-10 w-full rounded-xl border border-neutral-300 bg-white px-3 text-sm text-slate-800 outline-hidden transition focus:border-primary-light dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+                  className="h-11 w-full rounded-none border border-neutral-300 bg-white px-3 text-sm text-slate-800 outline-hidden transition focus:border-primary"
                 />
                 <button
                   type="submit"
                   disabled={isLoading || !inputValue.trim()}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white transition hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-none bg-primary text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
                   aria-label={copy.sendLabel}
                 >
                   <PaperAirplaneIcon className="h-4 w-4" />
