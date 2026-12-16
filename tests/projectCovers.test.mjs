@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
-import { projectCovers, toProjectSlug } from '../src/data/projectCovers.ts'
+import { illustrativeCoverSlugs, projectCovers, toProjectSlug } from '../src/data/projectCovers.ts'
 import { projectGroupByTitle } from '../src/data/projectGroups.ts'
 
 const PUBLIC_DIR = path.resolve(import.meta.dirname, '..', 'public')
@@ -23,6 +23,18 @@ const EXPECTED_COVERED_TITLES = [
   'Tecnofusion',
   'Trading Bot',
   'Tutor-Mate',
+  'PayAlert SaaS - Gestión de Flujo de Caja',
+  'AESFRON - Plataforma Educativa',
+  'Gestión de pólizas',
+  'Sentinel Compliance Engine - Corvux AML Dashboard',
+  'Dashboard de Operaciones de Seguridad',
+  'GestorCOC v2.0',
+  'Forgotten Objects System',
+  'AudioText - Transcriptor y Traductor de Audio',
+  'VoxNote AI (móvil)',
+  'Traductor de PDF',
+  'Spin Predictor',
+  'API de Logística - Integración Envia.com',
 ]
 
 test('todas las claves de projectCovers coinciden con toProjectSlug de un título conocido', () => {
@@ -51,4 +63,11 @@ test('cada portada WebP existe en public/ junto a su variante -600.webp y es liv
     assert.ok(fullSize > 0 && fullSize < 120 * 1024, `Tamaño fuera de rango para ${coverPath}: ${fullSize}B`)
     assert.ok(smallSize > 0 && smallSize < 120 * 1024, `Tamaño fuera de rango para variante 600w de ${slug}: ${smallSize}B`)
   }
+})
+
+test('las portadas ilustrativas existen en projectCovers y las capturas reales no están marcadas', () => {
+  for (const slug of illustrativeCoverSlugs) assert.ok(projectCovers[slug], `Ilustrativa sin portada: ${slug}`)
+  assert.equal(illustrativeCoverSlugs.size, 12)
+  assert.ok(!illustrativeCoverSlugs.has(toProjectSlug('MatchAnalyzer')))
+  assert.ok(!projectCovers[toProjectSlug('API Projects - Tecnofuision IT')])
 })

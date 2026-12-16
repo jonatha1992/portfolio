@@ -19,6 +19,7 @@ export type Project = {
     type: 'image' | 'video'
     src: string
     alt: string
+    illustrative?: boolean
   }
 }
 
