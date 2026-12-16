@@ -1,31 +1,28 @@
-import { useState } from 'react'
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
-import ThemeToggle from './ThemeToggle'
 import LanguageToggle from './LanguageToggle'
 
 export type NavItem = { id: string; label: string }
-type SiteHeaderProps = { navItems: NavItem[]; name: string; headline: string }
+type SiteHeaderProps = { navItems: NavItem[]; name: string; navLabel: string }
 
-export default function SiteHeader({ navItems, name }: SiteHeaderProps) {
-  const [isOpen, setIsOpen] = useState(false)
-  const primaryItems = navItems.filter((item) => ['proyectos', 'habilidades', 'experiencia', 'contacto'].includes(item.id))
+const shortName = (name: string): string => {
+  const [first, ...rest] = name.split(' ')
+  return rest.length > 0 ? `${first[0]}. ${rest.join(' ')}` : name
+}
+
+const sectionIds = ['proyectos', 'experiencia', 'contacto']
+
+export default function SiteHeader({ navItems, name, navLabel }: SiteHeaderProps) {
   return (
-    <header className="site-header">
-      <div className="header-inner">
-        <a className="wordmark" href="#inicio" aria-label={name}>Correa.</a>
-        <nav className="desktop-nav" aria-label="Principal">
-          {primaryItems.map((item) => <a key={item.id} href={`#${item.id}`}>{item.label}</a>)}
-        </nav>
-        <div className="header-controls">
-          <LanguageToggle /><ThemeToggle />
-          <button className="menu-toggle" aria-label={isOpen ? 'Cerrar navegación' : 'Abrir navegación'} aria-expanded={isOpen} aria-controls="mobile-nav" onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? <XMarkIcon /> : <Bars3Icon />}
-          </button>
-        </div>
-      </div>
-      {isOpen && <nav id="mobile-nav" className="mobile-nav" aria-label="Secciones">
-        {navItems.map((item) => <a key={item.id} href={`#${item.id}`} onClick={() => setIsOpen(false)}>{item.label}</a>)}
-      </nav>}
+    <header className="bar">
+      <a className="mark" href="#inicio">
+        <span className="mark-full">{name}</span>
+        <span className="mark-short" aria-hidden="true">{shortName(name)}</span>
+      </a>
+      <nav aria-label={navLabel}>
+        {navItems.filter((item) => sectionIds.includes(item.id)).map((item) => (
+          <a key={item.id} href={`#${item.id}`}>{item.label}</a>
+        ))}
+      </nav>
+      <LanguageToggle />
     </header>
   )
 }

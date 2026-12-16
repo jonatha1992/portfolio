@@ -1,39 +1,25 @@
-import { ArrowDownTrayIcon, ArrowUpRightIcon } from '@heroicons/react/24/outline'
 import type { ProfileContent } from '../data/types'
 import type { UiCopy } from '../i18n'
-import { useLocale } from '../context/LocaleContext'
+import { hasLink } from '../lib/utils'
 
 type HeroSectionProps = {
   personal: ProfileContent['personal']
-  contact: ProfileContent['contact']
   socials: ProfileContent['socials']
   copy: UiCopy['hero']
 }
 
-export default function HeroSection({ personal, contact, socials, copy }: HeroSectionProps) {
-  const { locale } = useLocale()
+export default function HeroSection({ personal, socials, copy }: HeroSectionProps) {
   return (
-    <section id="inicio" className="hero">
-      <h1 className="hero-enter">{personal.name}</h1>
-      <div className="hero-intro hero-enter">
-        <p className="hero-role">{personal.headline}</p>
-        <a className="button button-primary" href="#proyectos">{locale === 'es' ? 'Explorar proyectos' : 'Explore projects'}<ArrowUpRightIcon aria-hidden /></a>
+    <div className="hero" id="inicio">
+      <h1 className="reveal">{personal.name}</h1>
+      <p className="role reveal">{personal.headline}</p>
+      <p className="lede reveal">{personal.summary}</p>
+      <p className="status reveal"><b>{personal.availability}</b><span>{personal.location}</span></p>
+      <div className="actions reveal">
+        {hasLink(socials.cv) && <a className="btn" href={socials.cv} target="_blank" rel="noreferrer">{copy.cvCta}</a>}
+        {hasLink(socials.linkedin) && <a className="btn btn--quiet" href={socials.linkedin} target="_blank" rel="noreferrer">{copy.linkedinCta}</a>}
+        {hasLink(socials.github) && <a className="btn btn--quiet" href={socials.github} target="_blank" rel="noreferrer">{copy.githubCta}</a>}
       </div>
-      <div className="hero-details hero-enter">
-        <div className="hero-portrait">
-          <img src={personal.photo} alt={personal.name} width="112" height="140" fetchPriority="high" />
-          <p>{personal.location}</p>
-        </div>
-        <p className="hero-summary">{personal.summary}</p>
-        <div className="hero-contact">
-          <a href={`mailto:${contact.email}`}>{copy.mailCta}<ArrowUpRightIcon aria-hidden /></a>
-          {socials.linkedin && <a href={socials.linkedin} target="_blank" rel="noreferrer">{copy.linkedinCta}<ArrowUpRightIcon aria-hidden /></a>}
-          {socials.github && <a href={socials.github} target="_blank" rel="noreferrer">{copy.githubCta}<ArrowUpRightIcon aria-hidden /></a>}
-          <a href={`https://wa.me/${contact.phone.replace(/\D/g, '')}`}>{contact.phone}</a>
-          {socials.cv && socials.cv !== '#' && <a href={socials.cv} target="_blank" rel="noreferrer">{copy.cvCta}<ArrowDownTrayIcon aria-hidden /></a>}
-          <p>{personal.availability}</p>
-        </div>
-      </div>
-    </section>
+    </div>
   )
 }
