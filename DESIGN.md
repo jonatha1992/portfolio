@@ -31,7 +31,7 @@ Un recruiter entiende en 10 segundos quién es, qué hace y ve proyectos reales.
 ## Orden de secciones
 1. Barra sticky: monograma `JC` (32×32px, borde `--ink`, Work Sans 600) y nombre en peso 500; Proyectos · Experiencia · Contacto. Selector segmentado `ES | EN`: cada opción mide 44px de alto, con `--ink` sobre `--surface-2` y peso 600 para la activa, `--muted` para la otra. Botón de tema de sol/luna de 44×44px. En una barra angosta, la navegación pasa a una segunda fila.
 2. Hero sin caja: en desktop el escenario izquierdo muestra la foto de LinkedIn circular grande (clamp 260–360px) con rol y ubicación debajo mientras el hero está visible; al llegar a proyectos pasa a las capturas. En celular la foto va circular 96px arriba del nombre. Luego nombre, rol (1 línea), 2 frases concretas, «Disponible para trabajo remoto» + ubicación, botones: Descargar CV (sólido acento), LinkedIn, GitHub (`--surface-2`). En ≤420px botones a ancho completo.
-3. Proyectos en producción: 6 destacados (MatchAnalyzer, Control Apps, KINETIQ PRO, Huellitas Felices, PayAlert, GestorCOC) con meta, una frase completa, stack en línea con «·», links de texto (Ver sitio / Código) solo si existen. Debajo «Ver los N proyectos» que despliega el resto como lista compacta agrupada por categoría (título, una línea, links), sin imágenes.
+3. Proyectos en producción: 6 destacados (MatchAnalyzer, Control Apps, KINETIQ PRO, Huellitas Felices, PayAlert, GestorCOC) con meta, una frase completa, stack y links de texto (Ver sitio / Código) solo si existen. Debajo «Ver los N proyectos» que despliega el resto como lista compacta agrupada por categoría (título, una línea, stack y links), sin imágenes.
 4. Experiencia: filas fecha | rol + organización + 2–3 viñetas con resultados. Incluye educación y certificación como filas. Se ELIMINA la sección Cronología (duplicada).
 5. Con qué trabajo: lista definición (categoría | tecnologías con su ícono oficial de Simple Icons, 18px, monocromo en `--muted` alineado con el nombre; si no hay logo, solo el nombre). Sin pills ni fondos. Contacto y botones de redes también llevan su ícono (react-icons, `aria-hidden`).
 6. Logros: si se mantiene, como 3 cifras en texto dentro de Experiencia; no sección aparte de tarjetas.
@@ -48,3 +48,7 @@ Un recruiter entiende en 10 segundos quién es, qué hace y ve proyectos reales.
 
 ## Prohibido
 Degradados, glassmorphism, emojis como íconos, hero centrado + 3 tarjetas, sombras en tarjetas, chips/pills de colores, Inter, copy genérico, tarjetas anidadas, etiquetas en MAYÚSCULAS con tracking enorme.
+
+## Decisión: stack de proyectos
+- Lista en línea con salto de línea y separación de 6 × 14 px. Nombres a 14 px e íconos de marca a 16 px en `--muted`, sin viñetas, chips, fondos, bordes ni colores de marca.
+- Máximo cinco tecnologías en destacados y cuatro en la lista compacta. Se comparte el catálogo de íconos con Tecnologías; los alias solo afectan la búsqueda. Si no hay un ícono de marca disponible, se muestra el nombre solo.

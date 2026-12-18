@@ -26,10 +26,6 @@ export function displayTitle(title: string): string {
   return title.split(/ [-—] /)[0].trim()
 }
 
-export function topStack(stack: readonly string[], max = 5): string {
-  return stack.map((item) => item.trim()).filter(Boolean).slice(0, max).join(' · ')
-}
-
 export function firstSentence(text: string): string {
   return text.match(/^.+?[.!?](?=\s|$)/s)?.[0] ?? text
 }
