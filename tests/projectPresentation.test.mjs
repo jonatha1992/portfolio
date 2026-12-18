@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import snapshot from '../src/data/projects.json' with { type: 'json' }
-import { displayTitle, featuredProjectIds, firstSentence, hostOf, splitFeatured, topStack } from '../src/data/projectPresentation.ts'
+import { displayTitle, featuredProjectIds, firstSentence, hostOf, splitFeatured } from '../src/data/projectPresentation.ts'
 import { getPortfolioProjects } from '../src/services/projects.ts'
 
 const expectedFeatured = [
@@ -58,9 +58,4 @@ test('firstSentence devuelve la primera oración completa sin puntos suspensivos
 test('hostOf devuelve el dominio sin www y undefined ante una URL inválida', () => {
   assert.equal(hostOf('https://www.matchanalyzer.com.ar/x'), 'matchanalyzer.com.ar')
   assert.equal(hostOf('no es url'), undefined)
-})
-
-test('topStack limita a 5, descarta vacíos y no deja separador inicial', () => {
-  assert.equal(topStack(['', 'A', ' B ', 'C', 'D', 'E', 'F']), 'A · B · C · D · E')
-  assert.equal(topStack([]), '')
 })

@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import CompactProjectList from '../components/projects/CompactProjectList'
 import ProjectLinks from '../components/projects/ProjectLinks'
+import ProjectStack from '../components/projects/ProjectStack'
 import { coverSrcSet, projectMeta } from '../components/projects/projectLabels'
-import { displayTitle, firstSentence, topStack } from '../data/projectPresentation'
+import { displayTitle, firstSentence } from '../data/projectPresentation'
 import type { Locale, Project } from '../data/types'
 import type { UiCopy } from '../i18n'
 
@@ -67,7 +68,7 @@ const ProjectsSection = ({ featured, rest, copy, locale, active, onActive }: Pro
               <span className="meta">{projectMeta(project, copy)}</span>
             </div>
             <p>{firstSentence(project.summary)}</p>
-            <p className="stack">{topStack(project.stack)}</p>
+            <ProjectStack stack={project.stack} max={5} />
             <ProjectLinks project={project} copy={copy} />
           </li>
         ))}

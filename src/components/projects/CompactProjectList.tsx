@@ -3,6 +3,7 @@ import type { Locale, Project } from '../../data/types'
 import { groupProjects } from '../../data/projectGroups'
 import type { UiCopy } from '../../i18n'
 import ProjectLinks from './ProjectLinks'
+import ProjectStack from './ProjectStack'
 
 type CompactProjectListProps = {
   id: string
@@ -20,8 +21,11 @@ const CompactProjectList = ({ id, projects, locale, copy }: CompactProjectListPr
           {group.projects.map((project) => (
             <li key={project.title}>
               <h4>{displayTitle(project.title)}</h4>
-              <p>{firstSentence(project.summary)}</p>
-              <ProjectLinks project={project} copy={copy} />
+              <div>
+                <p>{firstSentence(project.summary)}</p>
+                <ProjectStack stack={project.stack} max={4} />
+                <ProjectLinks project={project} copy={copy} />
+              </div>
             </li>
           ))}
         </ul>
