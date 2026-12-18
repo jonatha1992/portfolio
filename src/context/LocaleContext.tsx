@@ -7,7 +7,6 @@ import type { UiCopy } from '../i18n'
 type LocaleContextValue = {
   locale: Locale
   setLocale: (locale: Locale) => void
-  toggleLocale: () => void
   content: ProfileContent
   ui: UiCopy
 }
@@ -35,6 +34,7 @@ export const LocaleProvider = ({ children }: LocaleProviderProps) => {
   const [locale, setLocale] = useState<Locale>(() => getInitialLocale())
 
   useEffect(() => {
+    document.documentElement.lang = locale
     window.localStorage.setItem(STORAGE_KEY, locale)
   }, [locale])
 
@@ -45,7 +45,6 @@ export const LocaleProvider = ({ children }: LocaleProviderProps) => {
     () => ({
       locale,
       setLocale,
-      toggleLocale: () => setLocale((prev) => (prev === 'es' ? 'en' : 'es')),
       content,
       ui,
     }),

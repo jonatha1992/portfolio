@@ -2,7 +2,24 @@
 <html lang="es" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#10181c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f9fa" />
+    <script>
+      try {
+        const theme = localStorage.getItem('jc-portfolio-theme')
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme
+          document.querySelector('meta[name="color-scheme"]').content = theme
+          document.querySelector('meta[name="theme-color"]').media = theme === 'dark' ? 'all' : 'not all'
+        }
+      } catch (error) {
+        console.warn('Could not read portfolio theme preference', error)
+      }
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" sizes="512x512" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- SEO Meta Tags -->
@@ -18,16 +35,18 @@
     <meta property="og:url" content="https://portfolio-correa-jonathan.web.app/" />
     <meta property="og:title" content="Jonathan Correa · Portfolio Técnico" />
     <meta property="og:description" content="Portfolio de Jonathan Correa: analista programador, ingeniero de datos y desarrollador full stack." />
-    <meta property="og:image" content="https://portfolio-correa-jonathan.web.app/favicon.png" />
+    <meta property="og:image" content="https://portfolio-correa-jonathan.web.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:locale:alternate" content="en_US" />
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://portfolio-correa-jonathan.web.app/" />
     <meta property="twitter:title" content="Jonathan Correa · Portfolio Técnico" />
     <meta property="twitter:description" content="Portfolio de Jonathan Correa: analista programador, ingeniero de datos y desarrollador full stack." />
-    <meta property="twitter:image" content="https://portfolio-correa-jonathan.web.app/favicon.png" />
+    <meta name="twitter:image" content="https://portfolio-correa-jonathan.web.app/og-image.png" />
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://portfolio-correa-jonathan.web.app/" />

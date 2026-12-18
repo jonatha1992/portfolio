@@ -8,7 +8,7 @@ export const uiEs: UiCopy = {
     { id: 'contacto', label: 'Contacto' },
   ],
   chatAgent: {
-    openLabel: 'Asistente virtual',
+    openLabel: 'Asistente',
     closeLabel: 'Cerrar asistente',
     title: 'Asistente del portfolio',
     subtitle: 'Consultas sobre experiencia, proyectos y contacto.',
@@ -36,6 +36,9 @@ export const uiEs: UiCopy = {
   layout: {
     skipLabel: 'Saltar al contenido',
     navLabel: 'Secciones',
+    languageLabel: 'Idioma',
+    toDark: 'Cambiar a modo oscuro',
+    toLight: 'Cambiar a modo claro',
     madeBy: 'Hecho por',
   },
   sections: {
