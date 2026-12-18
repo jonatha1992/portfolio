@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import SiteLayout from './components/layout/SiteLayout'
 import PortfolioAgentChat from './components/chat/PortfolioAgentChat'
 import ProjectStage from './components/projects/ProjectStage'
@@ -14,8 +14,16 @@ import { useLocale } from './context/LocaleContext'
 function App() {
   const { content, ui, locale } = useLocale()
   const { personal, contact, socials, skills, experience, education, certifications } = content
-  const [active, setActive] = useState(0)
+  const [active, setActive] = useState(-1)
   const { featured, rest } = useMemo(() => splitFeatured(getPortfolioProjects(locale)), [locale])
+
+  useEffect(() => {
+    const hero = document.getElementById('inicio')
+    if (!hero) return
+    const watch = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setActive(-1) }, { threshold: 0.4 })
+    watch.observe(hero)
+    return () => watch.disconnect()
+  }, [])
 
   return (
     <>
@@ -23,7 +31,14 @@ function App() {
         navItems={ui.navigation}
         name={personal.name}
         copy={ui.layout}
-        stage={<ProjectStage projects={featured} active={active} copy={ui.sections.projects} />}
+        stage={
+          <ProjectStage
+            projects={featured}
+            active={active}
+            copy={ui.sections.projects}
+            portrait={personal.photo ? { src: personal.photo, name: personal.headline, note: personal.location } : undefined}
+          />
+        }
       >
         <HeroSection personal={personal} socials={socials} copy={ui.hero} />
         <ProjectsSection

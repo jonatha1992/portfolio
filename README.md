@@ -105,25 +105,17 @@ Ver [PRD-003 — Asistente IA](docs/prd/PRD-003-asistente-ia.md) para detalles c
 
 ## Proyectos dinámicos
 
-El catálogo de proyectos se lee en tiempo de ejecución desde Firestore REST (colección `projects` del proyecto `tecnofuision-it`). La API key web de Firebase es un identificador público; el acceso real lo gobiernan las security rules.
+El build sincroniza las fichas de Control Apps habilitadas para el destino `portfolio`, en español e inglés. Para actualizar el snapshot manualmente:
 
-**Resolución de portada (en orden):**
+```bash
+CONTROL_APPS_PUBLIC_URL=https://control.tecnofusion.dev node scripts/sync-projects.mjs
+```
 
-1. `projectCovers[slug(title)]` — SVG local en `public/assets/projects/`.
-2. El campo `image` remoto del documento Firestore, si existe.
-3. Sin imagen: la tarjeta renderiza un ícono de terminal como fallback.
+Si la API no está configurada o falla, se conserva `src/data/projects.json`. El navegador usa ese snapshot sin consultar la API.
 
-**Fallback estático:** si Firestore devuelve cero proyectos o falla, la sección muestra el catálogo estático definido en `content.es.ts` / `content.en.ts`.
+La portada local tiene prioridad sobre las capturas remotas de la ficha (se excluyen las URLs antiguas de Firebase Storage). Para registrar una portada, guardar `<archivo>.webp` y `<archivo>-600.webp` en `public/assets/projects/`, y agregar el `application_id` como clave en `src/data/projectCovers.ts`. Usar `illustrative: true` si no es una captura real.
 
-**Cómo agregar una portada local:**
-
-1. Generar el SVG.
-2. Dejarlo en `public/assets/projects/<slug>.svg`.
-3. Registrar el par `slug → ruta` en `src/data/projectCovers.ts`.
-
-El slug se deriva del título: normalización NFD, se quitan diacríticos, minúsculas, todo lo que no sea `[a-z0-9]` pasa a `-`, y se corta a 48 caracteres (`toProjectSlug` en `services/firebase.ts`).
-
-Ver [PRD-002 — Proyectos dinámicos](docs/prd/PRD-002-proyectos-dinamicos.md) para el mapeo completo de campos y el visor de README.
+El orden de destacados y los overrides de título viven en `src/data/projectPresentation.ts` y también usan `application_id`. Cambiar el título de origen no requiere actualizar estos mapas.
 
 ## Estructura del proyecto
 
@@ -143,7 +135,7 @@ src/
 |   |-- content.es.ts      Contenido principal en español
 |   |-- content.en.ts      Contenido principal en inglés
 |   |-- content.ts         Helper para obtener el locale activo
-|   |-- projectCovers.ts   Mapa de slug → ruta de portada local
+|   |-- projectCovers.ts   Mapa de application_id → portada local
 |   |-- types.ts           Tipos compartidos para el contenido
 |-- hooks/
 |   |-- useTheme.ts        Controla modo claro/oscuro persistente

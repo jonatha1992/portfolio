@@ -7,13 +7,24 @@ type ProjectStageProps = {
   projects: Project[]
   active: number
   copy: UiCopy['sections']['projects']
+  portrait?: { src: string; name: string; note: string }
 }
 
-const ProjectStage = ({ projects, active, copy }: ProjectStageProps) => {
+const ProjectStage = ({ projects, active, copy, portrait }: ProjectStageProps) => {
   const current = projects[active]
+  const showPortrait = active < 0 && portrait
   return (
     <aside className="stage" aria-hidden="true">
-      <div className="stage-frame">
+      {portrait && (
+        <figure className={`stage-portrait${showPortrait ? ' is-active' : ''}`}>
+          <img src={portrait.src} alt="" width={200} height={200} decoding="async" />
+          <figcaption>
+            <strong>{portrait.name}</strong>
+            <span>{portrait.note}</span>
+          </figcaption>
+        </figure>
+      )}
+      <div className={`stage-frame${showPortrait ? ' is-hidden' : ''}`}>
         {projects.map((project, index) =>
           project.media ? (
             <img

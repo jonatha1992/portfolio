@@ -1,22 +1,45 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { displayTitle, featuredProjectTitles, firstSentence, hostOf, splitFeatured, topStack } from '../src/data/projectPresentation.ts'
+import snapshot from '../src/data/projects.json' with { type: 'json' }
+import { displayTitle, featuredProjectIds, firstSentence, hostOf, splitFeatured, topStack } from '../src/data/projectPresentation.ts'
+import { getPortfolioProjects } from '../src/services/projects.ts'
 
-const project = (title) => ({ title, role: '', period: '', summary: '', highlights: [], stack: [] })
+const expectedFeatured = [
+  ['MatchAnalyzer', 'matchanalyzer', false],
+  ['Control Apps', 'control-apps', false],
+  ['KINETIQ PRO', 'kinetiq-pro', false],
+  ['Huellitas Felices', 'huellitas-felices', false],
+  ['PayAlert', 'payalert-saas', true],
+  ['GestorCOC v2.0', 'gestorcoc-v2-0', true],
+]
 
-test('splitFeatured conserva el orden de destacados y no pierde ni duplica proyectos', () => {
-  const titles = ['Tutor-Mate', ...[...featuredProjectTitles].reverse(), 'Home Server']
-  const projects = titles.map(project)
-  const { featured, rest } = splitFeatured(projects)
-  assert.deepEqual(featured.map((item) => item.title), [...featuredProjectTitles])
-  assert.deepEqual(rest.map((item) => item.title), ['Tutor-Mate', 'Home Server'])
-  assert.equal(featured.length + rest.length, projects.length)
+for (const locale of ['es', 'en']) {
+  test(`los seis destacados de ${locale} resuelven en orden con su portada local`, () => {
+    const projects = getPortfolioProjects(locale)
+    const { featured, rest } = splitFeatured([...projects].reverse())
+    assert.deepEqual(featured.map((project) => [displayTitle(project.title), project.media?.src, project.media?.illustrative]),
+      expectedFeatured.map(([title, file, illustrative]) => [title, `/assets/projects/${file}.webp`, illustrative]))
+    assert.equal(featured.length + rest.length, projects.length)
+    assert.equal(new Set([...featured, ...rest].map(({ id }) => id)).size, projects.length)
+  })
+}
+
+test('renombrar un proyecto de origen no cambia su portada ni lo quita de destacados', (t) => {
+  const record = snapshot.projects.es.find(({ id }) => id === featuredProjectIds[0])
+  const original = record.titulo
+  t.after(() => { record.titulo = original })
+  record.titulo = 'Nombre nuevo sin relación con el anterior'
+  const projects = getPortfolioProjects('es')
+  const { featured } = splitFeatured(projects)
+  assert.equal(featured[0].id, record.id)
+  assert.equal(featured[0].title, record.titulo)
+  assert.equal(featured[0].media?.src, '/assets/projects/matchanalyzer.webp')
 })
 
-test('splitFeatured ignora destacados ausentes', () => {
-  const { featured, rest } = splitFeatured([project('MatchAnalyzer'), project('Otro')])
-  assert.deepEqual(featured.map((item) => item.title), ['MatchAnalyzer'])
-  assert.deepEqual(rest.map((item) => item.title), ['Otro'])
+test('splitFeatured ignora destacados ausentes incluso si otro proyecto tiene su mismo título', () => {
+  const { featured, rest } = splitFeatured([{ id: 'otro', title: 'MatchAnalyzer' }])
+  assert.deepEqual(featured, [])
+  assert.deepEqual(rest.map((item) => item.id), ['otro'])
 })
 
 test('displayTitle corta el subtítulo después de guion o raya', () => {

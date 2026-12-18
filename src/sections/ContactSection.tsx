@@ -1,5 +1,7 @@
 import type { ProfileContent } from '../data/types'
 import type { UiCopy } from '../i18n'
+import { FaGithub, FaLinkedin } from 'react-icons/fa6'
+import { TbFileCv, TbPhone } from 'react-icons/tb'
 import { hasLink } from '../lib/utils'
 
 type ContactSectionProps = {
@@ -19,24 +21,24 @@ const ContactSection = ({ contact, socials, copy }: ContactSectionProps) => (
     <a className="mail reveal" href={`mailto:${contact.email}`}>{contact.email}</a>
     <dl className="reveal">
       <div>
-        <dt>{copy.phoneLabel}</dt>
+        <dt><TbPhone aria-hidden="true" focusable="false" />{copy.phoneLabel}</dt>
         <dd><a href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>{contact.phone}</a></dd>
       </div>
       {hasLink(socials.linkedin) && (
         <div>
-          <dt>{copy.linkedinLabel}</dt>
+          <dt><FaLinkedin aria-hidden="true" focusable="false" />{copy.linkedinLabel}</dt>
           <dd><a href={socials.linkedin} target="_blank" rel="noreferrer">{copy.linkedinLinkText}</a></dd>
         </div>
       )}
       {hasLink(socials.github) && (
         <div>
-          <dt>{copy.githubLabel}</dt>
+          <dt><FaGithub aria-hidden="true" focusable="false" />{copy.githubLabel}</dt>
           <dd><a href={socials.github} target="_blank" rel="noreferrer">{githubHandle(socials.github)}</a></dd>
         </div>
       )}
       {hasLink(socials.cv) && (
         <div>
-          <dt>{copy.cvLabel}</dt>
+          <dt><TbFileCv aria-hidden="true" focusable="false" />{copy.cvLabel}</dt>
           <dd><a href={socials.cv} target="_blank" rel="noreferrer">{copy.cvLabel}</a></dd>
         </div>
       )}
