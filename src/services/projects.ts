@@ -1,15 +1,19 @@
-import snapshot from '../data/projects.json'
-import { illustrativeCoverSlugs, projectCovers, toProjectSlug } from '../data/projectCovers'
-import type { Locale, Project } from '../data/types'
+import snapshot from '../data/projects.json' with { type: 'json' }
+import { projectCovers } from '../data/projectCovers.ts'
+import { projectTitleOverrides } from '../data/projectPresentation.ts'
+import type { Locale, PortfolioProject } from '../data/types'
 
-export function getPortfolioProjects(locale: Locale): Project[] {
+export function getPortfolioProjects(locale: Locale): PortfolioProject[] {
   return snapshot.projects[locale].map((project) => {
     const metadata = snapshot.presentation[project.id as keyof typeof snapshot.presentation]
-    const remoteImage = project.capturas.find((url) => !url.includes('firebasestorage.googleapis.com'))
-    const slug = toProjectSlug(project.titulo)
-    const image = projectCovers[slug] ?? remoteImage
+    const title = projectTitleOverrides[project.id] ?? project.titulo
+    const cover = projectCovers[project.id]
+    const image = cover
+      ? `/assets/projects/${cover.file}.webp`
+      : project.capturas.find((url) => !url.includes('firebasestorage.googleapis.com'))
     return {
-      title: project.titulo,
+      id: project.id,
+      title,
       role: project.rol || (locale === 'es' ? 'Proyecto' : 'Project'),
       period: project.anio ? String(project.anio) : locale === 'es' ? 'Sin fecha' : 'No date',
       summary: project.descripcion_corta,
@@ -20,7 +24,7 @@ export function getPortfolioProjects(locale: Locale): Project[] {
       status: metadata?.status || undefined,
       readmeUrl: metadata?.readmeUrl || undefined,
       hasReadme: metadata?.hasReadme,
-      media: image ? { type: 'image', src: image, alt: project.titulo, illustrative: illustrativeCoverSlugs.has(slug) } : undefined,
+      media: image ? { type: 'image', src: image, alt: title, illustrative: cover?.illustrative ?? false } : undefined,
     }
   })
 }

@@ -19,10 +19,10 @@ Un recruiter entiende en 10 segundos quién es, qué hace y ve proyectos reales.
 
 ## Orden de secciones
 1. Barra sticky: nombre a la izquierda; Proyectos · Experiencia · Contacto (≥44px de alto). Selector de idioma ES/EN se mantiene, discreto.
-2. Hero sin caja: nombre, rol (1 línea), 2 frases concretas, «Disponible para trabajo remoto» + ubicación, botones: Descargar CV (sólido acento), LinkedIn, GitHub (`--surface-2`). En ≤420px botones a ancho completo.
+2. Hero sin caja: en desktop el escenario izquierdo muestra la foto de LinkedIn circular grande (clamp 260–360px) con rol y ubicación debajo mientras el hero está visible; al llegar a proyectos pasa a las capturas. En celular la foto va circular 96px arriba del nombre. Luego nombre, rol (1 línea), 2 frases concretas, «Disponible para trabajo remoto» + ubicación, botones: Descargar CV (sólido acento), LinkedIn, GitHub (`--surface-2`). En ≤420px botones a ancho completo.
 3. Proyectos en producción: 6 destacados (MatchAnalyzer, Control Apps, KINETIQ PRO, Huellitas Felices, PayAlert, GestorCOC) con meta, una frase completa, stack en línea con «·», links de texto (Ver sitio / Código) solo si existen. Debajo «Ver los N proyectos» que despliega el resto como lista compacta agrupada por categoría (título, una línea, links), sin imágenes.
 4. Experiencia: filas fecha | rol + organización + 2–3 viñetas con resultados. Incluye educación y certificación como filas. Se ELIMINA la sección Cronología (duplicada).
-5. Con qué trabajo: lista definición (categoría | tecnologías en texto). Sin pills ni íconos de colores.
+5. Con qué trabajo: lista definición (categoría | tecnologías con su ícono de marca monocromo en `--muted` + nombre). Sin pills ni fondos. Contacto y botones de redes también llevan su ícono (react-icons, `aria-hidden`).
 6. Logros: si se mantiene, como 3 cifras en texto dentro de Experiencia; no sección aparte de tarjetas.
 7. Artículos: ocultar mientras sean «Próximamente».
 8. Contacto único, fondo `--surface` a ancho completo: pregunta + frase, email grande, filas Teléfono/LinkedIn/GitHub (≥44px). Se elimina el contacto repetido del hero y del footer.

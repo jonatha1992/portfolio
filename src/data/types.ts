@@ -23,6 +23,8 @@ export type Project = {
   }
 }
 
+export type PortfolioProject = Project & { id: string }
+
 export type FirebaseTimestamp = {
   _seconds: number
   _nanoseconds: number
