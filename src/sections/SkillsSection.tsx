@@ -1,5 +1,8 @@
 import type { ProfileContent } from '../data/types'
 import type { UiCopy } from '../i18n'
+import { lazy, Suspense } from 'react'
+
+const TechIcons = lazy(() => import('../lib/TechIcons'))
 
 type SkillsSectionProps = {
   skills: ProfileContent['skills']
@@ -13,7 +16,16 @@ const SkillsSection = ({ skills, copy }: SkillsSectionProps) => (
       {skills.map((category) => (
         <div key={category.label}>
           <dt>{category.label}</dt>
-          <dd>{category.items.join(', ')}</dd>
+          <dd>
+            <ul className="tech-list">
+              {category.items.map((item) => (
+                <li key={item}>
+                  <Suspense fallback={null}><TechIcons name={item} /></Suspense>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </dd>
         </div>
       ))}
     </dl>
