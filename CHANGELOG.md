@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.0.10] - 2026-12-18
+- Logos de tecnologías en cada proyecto (destacados y lista completa).
+
 ## [1.0.9] - 2026-12-18
 - Modo oscuro con botón (arranca según el sistema y recuerda la elección).
 - Selector de idioma ES | EN, monograma JC, logos oficiales de tecnologías y botón del asistente sobrio.

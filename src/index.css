@@ -134,7 +134,7 @@ h2 { font-size: var(--step-head); font-weight: 500; letter-spacing: -0.03em; lin
 .work-item h3 { font-size: var(--step-lead); font-weight: 500; letter-spacing: -0.015em; transition: color 200ms ease; }
 .work-item .meta { font-size: var(--step-small); color: var(--muted); white-space: nowrap; }
 .work-item p { margin-top: 8px; max-width: 52ch; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
-.work-item .stack { font-size: 0.875rem; color: var(--muted); display: block; overflow: visible; }
+.work-item .project-stack { margin-top: 8px; }
 .work-item.is-active { box-shadow: inset 3px 0 0 var(--accent); }
 .work-item.is-active h3 { color: var(--accent); }
 .work-item .shot { display: none; }
@@ -145,11 +145,12 @@ h2 { font-size: var(--step-head); font-weight: 500; letter-spacing: -0.03em; lin
 .compact { margin-top: 28px; }
 .compact-group + .compact-group { margin-top: 36px; }
 .compact h3 { font-size: var(--step-small); font-weight: 500; color: var(--muted); padding-bottom: 6px; }
-.compact ul { list-style: none; padding: 0; }
-.compact li { display: grid; grid-template-columns: 11rem 1fr; gap: 0 24px; padding: 12px 0; }
+.compact-group > ul { list-style: none; padding: 0; }
+.compact-group > ul > li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 24px; padding: 12px 0; }
 .compact h4 { font-size: 1rem; font-weight: 500; }
-.compact li p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: 0.9375rem; color: var(--muted); }
-.compact li .links { grid-column: 2; margin-top: 0; }
+.compact p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-size: 0.9375rem; color: var(--muted); }
+.compact .project-stack { margin-top: 6px; }
+.compact .links { margin-top: 0; }
 
 .job { margin-top: 40px; display: grid; grid-template-columns: 9rem 1fr; gap: 8px 28px; }
 .job .when { padding-top: 6px; font-size: var(--step-small); color: var(--muted); }
@@ -166,6 +167,7 @@ h2 { font-size: var(--step-head); font-weight: 500; letter-spacing: -0.03em; lin
 .tech-list li { display: inline-flex; align-items: center; gap: 6px; }
 .contact dt svg, .btn svg { flex: none; width: 1.05em; height: 1.05em; }
 .tech-list svg { flex: none; color: var(--muted); }
+.tech-list.project-stack { display: inline-flex; gap: 6px 14px; max-width: 100%; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
 .contact dt { display: inline-flex; align-items: center; gap: 8px; }
 
 .contact { background: var(--surface); margin: 0 calc(var(--gutter) * -1); padding: clamp(56px, 8vh, 96px) var(--gutter); }
@@ -216,8 +218,7 @@ h2 { font-size: var(--step-head); font-weight: 500; letter-spacing: -0.03em; lin
   .work-item .row { flex-direction: column; gap: 2px; }
   .job, .stack-table > div, .contact dl > div { grid-template-columns: 1fr; gap: 4px; }
   .stack-table { gap: 16px; }
-  .compact li { grid-template-columns: 1fr; gap: 2px; }
-  .compact li .links { grid-column: 1; }
+  .compact-group > ul > li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .contact dt { padding-top: 6px; }
 }
 

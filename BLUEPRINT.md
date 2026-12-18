@@ -38,6 +38,7 @@
 - Preview local: `npx vite preview --port 4174`
 
 ## Decisiones de diseño
+- **Stack de proyectos**: `ProjectStack` presenta hasta cinco tecnologías en destacados y cuatro en la lista. Reutiliza `TechIcons`, cuyo catálogo se carga en un chunk compartido; no añade consultas ni peticiones de catálogo. Verificado con el build de producción en 1366 y 390 px, claro y oscuro: sin desborde horizontal. JavaScript principal: 107,25 → 107,34 kB gzip; chunk de íconos: 18,08 → 43,44 kB gzip.
 - **Identidad editorial cálida**: fondo `#f2efe9`, superficies `#dfdcd2`, tinta `#1c1c1c`, acento `#8fa68e`, tipografía `Bricolage Grotesque`, modo claro por defecto con soporte de modo oscuro.
 - **Catálogo agrupado por trabajo**: los proyectos se agrupan en `src/data/projectGroups.ts` en 5 categorías (Productos SaaS, Sistemas y plataformas, Web y comercio, Herramientas e IA, Infraestructura y APIs) con índice rápido y proyectos en `Producción` priorizados dentro de cada grupo, sin modificar Firestore.
 - **Animaciones contenidas**: entrada del hero y revelado único al hacer scroll vía `IntersectionObserver` (`useScrollReveal`), feedback táctil en botones (`scale(0.97)`), hover condicionado a `@media (hover: hover) and (pointer: fine)` y respeto estricto a `prefers-reduced-motion`.
