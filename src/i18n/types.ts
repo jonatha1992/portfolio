@@ -26,6 +26,9 @@ export type UiCopy = {
   layout: {
     skipLabel: string
     navLabel: string
+    languageLabel: string
+    toDark: string
+    toLight: string
     madeBy: string
   }
   sections: {

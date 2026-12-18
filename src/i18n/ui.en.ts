@@ -8,7 +8,7 @@ export const uiEn: UiCopy = {
     { id: 'contacto', label: 'Contact' },
   ],
   chatAgent: {
-    openLabel: 'Open assistant',
+    openLabel: 'Assistant',
     closeLabel: 'Close assistant',
     title: 'AI Assistant',
     subtitle: 'I can guide visitors through this portfolio.',
@@ -36,6 +36,9 @@ export const uiEn: UiCopy = {
   layout: {
     skipLabel: 'Skip to content',
     navLabel: 'Sections',
+    languageLabel: 'Language',
+    toDark: 'Switch to dark mode',
+    toLight: 'Switch to light mode',
     madeBy: 'Made by',
   },
   sections: {

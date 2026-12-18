@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.9] - 2026-12-18
+- Modo oscuro con botón (arranca según el sistema y recuerda la elección).
+- Selector de idioma ES | EN, monograma JC, logos oficiales de tecnologías y botón del asistente sobrio.
+- Nuevo favicon y vista previa al compartir (og-image con foto).
+
 ## [1.0.8] - 2026-12-18
 - Foto de LinkedIn en el hero (escenario izquierdo en desktop, arriba del nombre en celular).
 - Proyectos sincronizados con Control Apps: 38 (antes 28); destacados y portadas por id.

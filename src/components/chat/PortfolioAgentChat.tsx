@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import {
   ArrowPathIcon,
-  ChatBubbleLeftRightIcon,
   PaperAirplaneIcon,
   SparklesIcon,
   XMarkIcon,
 } from '@heroicons/react/24/outline'
+import { LuMessageSquare } from 'react-icons/lu'
 import type { Locale, ProfileContent } from '../../data/types'
 import type { UiCopy } from '../../i18n'
 import {
@@ -109,8 +109,8 @@ function getHrefFromToken(token: string): string | null {
 
 function getLinkClassName(isUser: boolean): string {
   return isUser
-    ? 'font-semibold underline decoration-white/80 underline-offset-2'
-    : 'font-semibold underline underline-offset-2 text-primary-dark'
+    ? 'font-semibold underline decoration-current underline-offset-2'
+    : 'font-semibold underline underline-offset-2 text-[var(--accent)]'
 }
 
 function renderInlineContent(content: string, isUser: boolean, keyPrefix: string): ReactNode[] {
@@ -194,8 +194,8 @@ function renderInlineContent(content: string, isUser: boolean, keyPrefix: string
 
 function renderChatMessageContent(content: string, isUser: boolean): ReactNode {
   const linkClassName = isUser
-    ? 'marker:text-white/80'
-    : 'marker:text-primary-dark'
+    ? 'marker:text-current'
+    : 'marker:text-[var(--accent)]'
   const lines = content.split('\n')
   const blocks: ReactNode[] = []
   const pendingListItems: string[] = []
@@ -362,35 +362,34 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
   }
 
   return (
-    <div className={`fixed bottom-4 right-4 z-50 flex max-h-[90vh] flex-col items-end gap-2.5 ${isOpen ? 'w-[min(95vw,390px)]' : ''}`}>
+    <div className={`assistant-shell fixed z-50 flex max-h-[90vh] flex-col items-end ${isOpen ? 'w-[min(calc(100vw-2*var(--assistant-margin)),390px)]' : ''}`}>
       {!isOpen && (
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          aria-label={copy.openLabel}
-          className="inline-flex h-12 w-12 items-center justify-center gap-2 rounded-none bg-neutral-200 text-sm min-[961px]:h-11 min-[961px]:w-auto min-[961px]:px-4 font-medium text-neutral-900 transition hover:bg-neutral-300 active:scale-[0.97]"
+          className="assistant-button"
         >
-          <ChatBubbleLeftRightIcon className="h-5 w-5" />
-          <span className="hidden min-[961px]:inline">{copy.openLabel}</span>
+          <LuMessageSquare size={18} aria-hidden="true" />
+          {copy.openLabel}
         </button>
       )}
 
       {isOpen && (
-        <section className="flex h-[min(74vh,600px)] w-full flex-col overflow-hidden rounded-none border border-neutral-200 bg-white">
-          <header className="flex items-start justify-between gap-3 border-b border-neutral-200 bg-neutral-50 px-3.5 py-2.5">
+        <section className="flex h-[min(74vh,600px)] w-full flex-col overflow-hidden rounded-none border border-[var(--surface-2)] bg-[var(--bg)]">
+          <header className="flex items-start justify-between gap-3 border-b border-[var(--surface-2)] bg-[var(--surface)] px-3.5 py-2.5">
             <div className="min-w-0 space-y-0.5">
-              <p className="flex items-center gap-2 font-display text-sm font-semibold text-slate-900">
-                <SparklesIcon className="h-4 w-4 text-slate-500" />
+              <p className="flex items-center gap-2 font-display text-sm font-semibold text-[var(--ink)]">
+                <SparklesIcon className="h-4 w-4 text-[var(--muted)]" />
                 {copy.title}
               </p>
-              <p className="text-xs text-slate-500">{copy.subtitle}</p>
+              <p className="text-xs text-[var(--muted)]">{copy.subtitle}</p>
             </div>
             <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={resetChat}
                 aria-label={copy.clearLabel}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-none text-slate-500 transition hover:bg-white/80 hover:text-primary"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-none text-[var(--muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--accent)]"
               >
                 <ArrowPathIcon className="h-5 w-5" />
               </button>
@@ -398,7 +397,7 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label={copy.closeLabel}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-none text-slate-500 transition hover:bg-white/80 hover:text-primary"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-none text-[var(--muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--accent)]"
               >
                 <XMarkIcon className="h-5 w-5" />
               </button>
@@ -414,7 +413,7 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
                       key={prompt}
                       type="button"
                       onClick={() => handleQuickPrompt(prompt)}
-                      className="min-h-11 rounded-none border border-neutral-200 bg-neutral-100 px-3 text-xs text-slate-600 transition hover:bg-neutral-200 hover:text-slate-900"
+                      className="min-h-11 rounded-none border border-[var(--surface-2)] bg-[var(--surface)] px-3 text-xs text-[var(--muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--ink)]"
                     >
                       {prompt}
                     </button>
@@ -430,8 +429,8 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
                   <div
                     className={`max-w-[86%] rounded-none px-3 py-2 text-sm ${
                       message.role === 'user'
-                        ? 'rounded-none bg-primary text-white'
-                        : 'rounded-none border border-neutral-300 bg-neutral-50 text-slate-700'
+                        ? 'rounded-none bg-[var(--accent)] text-[var(--accent-ink)]'
+                        : 'rounded-none border border-[var(--surface-2)] bg-[var(--surface)] text-[var(--ink)]'
                     }`}
                   >
                     {renderChatMessageContent(message.content, message.role === 'user')}
@@ -441,7 +440,7 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
 
               {isLoading && (
                 <div className="flex justify-start">
-                  <p className="max-w-[86%] rounded-none border border-neutral-300 bg-neutral-50 px-3 py-2 text-sm text-slate-500">
+                  <p className="max-w-[86%] rounded-none border border-[var(--surface-2)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--muted)]">
                     {copy.loadingLabel}
                   </p>
                 </div>
@@ -452,19 +451,19 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
 
             <form
               onSubmit={handleSubmit}
-              className="border-t border-neutral-300 bg-white p-2.5"
+              className="border-t border-[var(--surface-2)] bg-[var(--bg)] p-2.5"
             >
               <div className="flex items-center gap-2">
                 <input
                   value={inputValue}
                   onChange={(event) => setInputValue(event.target.value)}
                   placeholder={copy.placeholder}
-                  className="h-11 w-full rounded-none border border-neutral-300 bg-white px-3 text-sm text-slate-800 outline-hidden transition focus:border-primary"
+                  className="h-11 w-full rounded-none border border-[var(--surface-2)] bg-[var(--bg)] px-3 text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--accent)]"
                 />
                 <button
                   type="submit"
                   disabled={isLoading || !inputValue.trim()}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-none bg-primary text-white transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-none bg-[var(--accent)] text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-50"
                   aria-label={copy.sendLabel}
                 >
                   <PaperAirplaneIcon className="h-4 w-4" />
