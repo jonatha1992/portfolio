@@ -13,6 +13,7 @@ type HeroSectionProps = {
 export default function HeroSection({ personal, socials, copy }: HeroSectionProps) {
   return (
     <div className="hero" id="inicio">
+      {personal.photo && <img className="portrait reveal" src={personal.photo} alt={personal.name} width="96" height="96" decoding="async" fetchPriority="high" />}
       <h1 className="reveal">{personal.name}</h1>
       <p className="role reveal">{personal.headline}</p>
       <p className="lede reveal">{personal.summary}</p>

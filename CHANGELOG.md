@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.8] - 2026-12-18
+- Foto de LinkedIn en el hero (escenario izquierdo en desktop, arriba del nombre en celular).
+- Proyectos sincronizados con Control Apps: 38 (antes 28); destacados y portadas por id.
+
 ## [1.0.7] - 2026-12-16
 
 ### Changed

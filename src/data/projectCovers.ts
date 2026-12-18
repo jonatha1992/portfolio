@@ -1,56 +1,32 @@
-export function toProjectSlug(title: string): string {
-  return title
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 48)
-}
+type ProjectCover = { file: string; illustrative?: boolean }
 
-// Capturas reales servidas desde `public/assets/projects/` en WebP (1200x750 + variante -600).
-export const projectCovers: Record<string, string> = {
-  'aesfron-plataforma-educativa': '/assets/projects/aesfron.webp',
-  'api-de-logistica-integracion-envia-com': '/assets/projects/api-de-logistica.webp',
-  'audiotext-transcriptor-y-traductor-de-audio': '/assets/projects/audiotext.webp',
-  'certihash': '/assets/projects/certihash.webp',
-  'control-apps': '/assets/projects/control-apps.webp',
-  'un-pais-mejor': '/assets/projects/entre-lineas.webp',
-  'dashboard-de-operaciones-de-seguridad': '/assets/projects/dashboard-de-operaciones-de-seguridad.webp',
-  'expenses-tracker': '/assets/projects/expenses-tracker.webp',
-  'forgotten-objects-system': '/assets/projects/forgotten-objects-system.webp',
-  'gestion-de-polizas': '/assets/projects/gestion-de-polizas.webp',
-  'gestorcoc-v2-0': '/assets/projects/gestorcoc-v2-0.webp',
-  'home-server': '/assets/projects/home-server.webp',
-  'huellitas-felices': '/assets/projects/huellitas-felices.webp',
-  'kinetiq-pro': '/assets/projects/kinetiq-pro.webp',
-  'matchanalyzer': '/assets/projects/matchanalyzer.webp',
-  'neon-designs-carteles-de-neon-led': '/assets/projects/neon-designs-carteles-de-neon-led.webp',
-  'payalert-saas-gestion-de-flujo-de-caja': '/assets/projects/payalert-saas.webp',
-  'pdf-adjuntos': '/assets/projects/pdf-adjuntos.webp',
-  'portfolio-tecnico-jonathan-correa': '/assets/projects/portfolio-tecnico-jonathan-correa.webp',
-  'sentinel-compliance-engine-corvux-aml-dashboard': '/assets/projects/sentinel-compliance-engine.webp',
-  'showroom-isabella-tienda-de-ropa-online': '/assets/projects/showroom-isabella-tienda-de-ropa-online.webp',
-  'spin-predictor': '/assets/projects/spin-predictor.webp',
-  'tecnofusion': '/assets/projects/tecnofusion.webp',
-  'trading-bot': '/assets/projects/trading-bot.webp',
-  'traductor-de-pdf': '/assets/projects/traductor-de-pdf.webp',
-  'tutor-mate': '/assets/projects/tutor-mate.webp',
-  'voxnote-ai-movil': '/assets/projects/voxnote-ai-movil.webp',
+// application_id de Control Apps → portada local (WebP con variante -600).
+export const projectCovers: Partial<Record<string, ProjectCover>> = {
+  '760dfed0-794b-4972-88bb-c133d5e3fc82': { file: 'aesfron', illustrative: true },
+  'c6a1fabd-46a4-43c6-a21f-74fa6f4b0baf': { file: 'api-de-logistica', illustrative: true },
+  '065cfbf5-595b-4c9c-9bd4-aa9b2514888b': { file: 'audiotext', illustrative: true },
+  '85215b63-d81e-4c34-b964-77fe3d5a0635': { file: 'certihash' },
+  '76d5edae-b159-42a2-8020-6111994ce837': { file: 'control-apps' },
+  '2a61c8b0-0060-4481-a65b-b7bec7454c35': { file: 'entre-lineas' },
+  '5aaeed4e-1b50-4d4e-b3ca-ba2cbc48e452': { file: 'dashboard-de-operaciones-de-seguridad', illustrative: true },
+  '1ca24693-548c-4e68-bbd0-bf6c14774053': { file: 'expenses-tracker' },
+  'a6ca3840-78b4-4fa2-82a0-aa5d85fd4a99': { file: 'forgotten-objects-system', illustrative: true },
+  '45688076-22ff-47d1-8f79-734df2d1a4a0': { file: 'gestion-de-polizas', illustrative: true },
+  '84b5dd6c-f1e0-4fbb-b0be-bd84ccf088b7': { file: 'gestorcoc-v2-0', illustrative: true },
+  '0c7753fc-ec51-4116-8400-4e0355f3c213': { file: 'home-server' },
+  'e07b4bb9-8495-4f00-a776-3690dadcab5e': { file: 'huellitas-felices' },
+  'cdc16ef9-0ad5-4b51-ad64-05b8e2ba0a85': { file: 'kinetiq-pro' },
+  'bb6ba62e-3e23-43b5-baae-0e10eb4c3af8': { file: 'matchanalyzer' },
+  '1c02b53e-a30e-4566-af42-ec69c02a62a8': { file: 'neon-designs-carteles-de-neon-led' },
+  '313d63a3-8638-4b5e-9120-46db290428c5': { file: 'payalert-saas', illustrative: true },
+  '9128d11f-b41e-4813-9d46-aa4b56217325': { file: 'pdf-adjuntos' },
+  'f0fbc080-650e-45b7-a131-bab251eae2b8': { file: 'portfolio-tecnico-jonathan-correa' },
+  '480d8932-3d81-4823-a2fb-e17444f708f9': { file: 'sentinel-compliance-engine', illustrative: true },
+  '81d1b141-428a-4dc8-82db-390182b526c2': { file: 'showroom-isabella-tienda-de-ropa-online' },
+  '2f97b909-6a90-4611-afa6-f2b8d0ed8488': { file: 'spin-predictor', illustrative: true },
+  '7efdfed6-3917-4e3d-9d4b-19168bce58ad': { file: 'tecnofusion' },
+  'd434e566-a15a-402b-844f-640b38843225': { file: 'trading-bot' },
+  '84bfdd49-5982-4095-9549-8e3917c0f6bc': { file: 'traductor-de-pdf', illustrative: true },
+  '82b269f4-96b7-4bd3-8a1a-f06a7ac1b20d': { file: 'tutor-mate' },
+  '51609268-d16c-4a0e-b53a-215ed4a2ed76': { file: 'voxnote-ai-movil', illustrative: true },
 }
-
-// Portadas generadas con IA, no capturas del producto: el escenario las marca como ilustrativas.
-export const illustrativeCoverSlugs: ReadonlySet<string> = new Set([
-  'aesfron-plataforma-educativa',
-  'api-de-logistica-integracion-envia-com',
-  'audiotext-transcriptor-y-traductor-de-audio',
-  'dashboard-de-operaciones-de-seguridad',
-  'forgotten-objects-system',
-  'gestion-de-polizas',
-  'gestorcoc-v2-0',
-  'payalert-saas-gestion-de-flujo-de-caja',
-  'sentinel-compliance-engine-corvux-aml-dashboard',
-  'spin-predictor',
-  'traductor-de-pdf',
-  'voxnote-ai-movil',
-])

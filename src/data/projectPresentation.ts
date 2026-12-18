@@ -1,17 +1,23 @@
-import type { Project } from './types'
+import type { PortfolioProject } from './types'
 
-export const featuredProjectTitles = [
-  'MatchAnalyzer',
-  'Control Apps',
-  'KINETIQ PRO',
-  'Huellitas Felices',
-  'PayAlert SaaS - Gestión de Flujo de Caja',
-  'GestorCOC v2.0',
+const CONTROL_APPS_ID = '76d5edae-b159-42a2-8020-6111994ce837'
+
+export const featuredProjectIds = [
+  'bb6ba62e-3e23-43b5-baae-0e10eb4c3af8', // MatchAnalyzer
+  CONTROL_APPS_ID,
+  'cdc16ef9-0ad5-4b51-ad64-05b8e2ba0a85', // KINETIQ PRO
+  'e07b4bb9-8495-4f00-a776-3690dadcab5e', // Huellitas Felices
+  '313d63a3-8638-4b5e-9120-46db290428c5', // PayAlert
+  '84b5dd6c-f1e0-4fbb-b0be-bd84ccf088b7', // GestorCOC
 ] as const
 
-export function splitFeatured(projects: readonly Project[]) {
-  const byTitle = new Map(projects.map((project) => [project.title.trim(), project]))
-  const featured = featuredProjectTitles.flatMap((title) => byTitle.get(title) ?? [])
+export const projectTitleOverrides: Partial<Record<string, string>> = {
+  [CONTROL_APPS_ID]: 'Control Apps',
+}
+
+export function splitFeatured(projects: readonly PortfolioProject[]) {
+  const byId = new Map(projects.map((project) => [project.id, project]))
+  const featured = featuredProjectIds.flatMap((id) => byId.get(id) ?? [])
   const featuredSet = new Set(featured)
   return { featured, rest: projects.filter((project) => !featuredSet.has(project)) }
 }
