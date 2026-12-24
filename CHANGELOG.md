@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.11] - 2026-12-24
+- Cabeceras de seguridad: CSP sin scripts en línea, HSTS y Referrer-Policy.
+- Dependencias actualizadas por fallas de seguridad.
+
 ## [1.0.10] - 2026-12-18
 - Logos de tecnologías en cada proyecto (destacados y lista completa).
 
