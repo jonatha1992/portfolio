@@ -4,7 +4,7 @@ export const profileContentEn: ProfileContent = {
   personal: {
     name: 'Jonathan Correa',
     headline: 'Software Engineer',
-    roles: ['Full Stack Software Engineer', 'Senior Python Developer', 'Data Engineer'],
+    roles: ['Full Stack Software Engineer', 'Senior Python Developer'],
     availability: 'Open to new job opportunities',
     summary:
       'I build systems, web products and data tools. Since 2015 I have worked in technology for the Airport Security Police, with Python, React and databases.',
@@ -80,7 +80,7 @@ export const profileContentEn: ProfileContent = {
     },
     {
       title: 'Intelligence Reporting Automation',
-      role: 'Data Engineer',
+      role: 'Python Developer',
       period: '2019 · PSA',
       summary:
         'End-to-end automation for daily and weekly intelligence reports with orchestrated scripts and dynamic dashboards.',
@@ -127,7 +127,7 @@ export const profileContentEn: ProfileContent = {
   experience: [
     {
       company: 'Airport Security Police',
-      role: 'Full Stack Software Engineer | Sr. Python Developer & Data Engineer',
+      role: 'Full Stack Software Engineer | Sr. Python Developer',
       period: '2015 — Present',
       responsibilities: [
         'Lead process automation, advanced analytics, and full stack projects focused on airport security.',
@@ -189,7 +189,7 @@ export const profileContentEn: ProfileContent = {
   timeline: [
     {
       type: 'work',
-      title: 'Full Stack Software Engineer & Data Engineer',
+      title: 'Full Stack Software Engineer',
       organization: 'Airport Security Police',
       from: '2015',
       description:
