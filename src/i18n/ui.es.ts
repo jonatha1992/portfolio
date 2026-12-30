@@ -25,7 +25,7 @@ export const uiEs: UiCopy = {
     quickPrompts: [
       '¿Cuáles son los proyectos más destacados?',
       '¿Cómo contactar a Jonathan directamente?',
-      '¿Qué experiencia tiene en Python y Data Engineering?',
+      '¿Qué experiencia tiene en Python y ETL?',
     ],
   },
   hero: {

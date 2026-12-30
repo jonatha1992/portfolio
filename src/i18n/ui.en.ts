@@ -25,7 +25,7 @@ export const uiEn: UiCopy = {
     quickPrompts: [
       'Show me the most relevant projects',
       'How can I contact you quickly?',
-      'What is your Python and Data Engineering experience?',
+      'What is your Python and ETL experience?',
     ],
   },
   hero: {

@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.0.12] - 2026-12-30
+- Se quita el título Data Engineer del perfil, la experiencia y los buscadores; ETL queda como habilidad.
+
 ## [1.0.11] - 2026-12-24
 - Cabeceras de seguridad: CSP sin scripts en línea, HSTS y Referrer-Policy.
 - Dependencias actualizadas por fallas de seguridad.

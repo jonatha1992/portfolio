@@ -153,7 +153,7 @@ Tu sitio ahora está optimizado para las siguientes búsquedas:
 
 - Jonathan Correa
 - Desarrollador full stack
-- Ingeniero de datos
+- Desarrollador Python
 - Analista programador
 - Portfolio desarrollador
 - Programador Python
