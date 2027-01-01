@@ -3,6 +3,7 @@ import { getProfileContent } from '../data/content'
 import type { Locale, ProfileContent } from '../data/types'
 import { getUiCopy } from '../i18n'
 import type { UiCopy } from '../i18n'
+import { readPreference } from '../lib/preferences'
 
 type LocaleContextValue = {
   locale: Locale
@@ -11,7 +12,7 @@ type LocaleContextValue = {
   ui: UiCopy
 }
 
-const STORAGE_KEY = 'jc-portfolio-locale'
+export const LOCALE_STORAGE_KEY = 'jc-portfolio-locale'
 
 const LocaleContext = createContext<LocaleContextValue | undefined>(undefined)
 
@@ -19,7 +20,7 @@ const getInitialLocale = (): Locale => {
   if (typeof window === 'undefined') {
     return 'es'
   }
-  const stored = window.localStorage.getItem(STORAGE_KEY)
+  const stored = readPreference(LOCALE_STORAGE_KEY)
   if (stored === 'es' || stored === 'en') {
     return stored
   }
@@ -35,7 +36,6 @@ export const LocaleProvider = ({ children }: LocaleProviderProps) => {
 
   useEffect(() => {
     document.documentElement.lang = locale
-    window.localStorage.setItem(STORAGE_KEY, locale)
   }, [locale])
 
   const content = useMemo(() => getProfileContent(locale), [locale])

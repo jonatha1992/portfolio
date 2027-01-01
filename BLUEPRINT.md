@@ -1,5 +1,9 @@
 # Portfolio — Jonathan Correa
 
+## Avisos al visitante — 2027-01-01 (#41255)
+- `NoticeProvider`/`useNotices` (`src/components/common/Notices.tsx`) es el único canal de avisos. El chat no agrega burbujas de error: avisa, devuelve la consulta al campo y corta la espera a los 20 s.
+- `src/lib/preferences.ts` envuelve `localStorage`: con el almacenamiento bloqueado el sitio funciona y avisa al cambiar idioma o tema.
+
 ## Título profesional — 2026-12-30 (#42386)
 - No usar «Data Engineer» como título ni puesto (pedido de Jonatan); ETL queda como habilidad. Lo controla `tests/titulo-profesional.test.mjs`.
 
