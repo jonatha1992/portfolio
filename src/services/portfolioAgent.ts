@@ -67,6 +67,8 @@ const DEFAULT_OPEN_ROUTER_MODEL = 'openai/gpt-4o-mini'
 const DEFAULT_GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions'
 const DEFAULT_GROQ_MODEL = 'llama-3.1-8b-instant'
 const MAX_HISTORY_MESSAGES = 10
+// Without a limit a hung provider leaves the chat waiting forever.
+const REQUEST_TIMEOUT_MS = 20_000
 const PROVIDER_FALLBACK_ORDER: AiProvider[] = ['gemini', 'openrouter', 'groq', 'openai']
 
 function getEnvValue(name: string): string | undefined {
@@ -331,6 +333,7 @@ async function requestWithOpenAICompatible(
 
   const response = await fetch(apiUrl, {
     method: 'POST',
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     headers: {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${apiKey}`,
@@ -368,6 +371,7 @@ async function requestWithGemini(
 ): Promise<string> {
   const response = await fetch(apiUrl, {
     method: 'POST',
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     headers: {
       'Content-Type': 'application/json',
     },
@@ -454,8 +458,8 @@ export async function askPortfolioAgent({
         history,
       })
     } catch (error) {
-      lastError = error instanceof Error ? error : new Error('AI request failed')
-      console.error(`Portfolio assistant provider "${config.provider}" failed:`, lastError.message)
+      const reason = error instanceof Error ? error.message : 'AI request failed'
+      lastError = new Error(`${config.provider}: ${reason}`, { cause: error })
     }
   }
 

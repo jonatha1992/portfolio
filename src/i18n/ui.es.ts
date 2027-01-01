@@ -18,10 +18,10 @@ export const uiEs: UiCopy = {
     placeholder: 'Escribe tu consulta...',
     sendLabel: 'Enviar',
     loadingLabel: 'Consultando...',
-    missingKeyMessage:
-      'El asistente requiere configuración de API key en las variables de entorno (GEMINI_API_KEY, OPEN_ROUTER_API_KEY o GROQ_API_KEY).',
+    unavailableMessage:
+      'El asistente no está disponible en este momento. Para consultas, escribí a {email}.',
     errorMessage:
-      'No fue posible obtener respuesta en este momento. Por favor, reintenta en unos instantes.',
+      'El asistente no pudo responder. La consulta quedó en el campo de texto para reenviarla; si sigue fallando, escribí a {email}.',
     quickPrompts: [
       '¿Cuáles son los proyectos más destacados?',
       '¿Cómo contactar a Jonathan directamente?',
@@ -40,6 +40,8 @@ export const uiEs: UiCopy = {
     toDark: 'Cambiar a modo oscuro',
     toLight: 'Cambiar a modo claro',
     madeBy: 'Hecho por',
+    closeNoticeLabel: 'Cerrar aviso',
+    preferenceNotSaved: 'El navegador no permitió guardar tu preferencia. Se aplica solo en esta visita.',
   },
   sections: {
     projects: {

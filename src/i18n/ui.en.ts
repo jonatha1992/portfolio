@@ -18,10 +18,10 @@ export const uiEn: UiCopy = {
     placeholder: 'Type your question...',
     sendLabel: 'Send',
     loadingLabel: 'Thinking...',
-    missingKeyMessage:
-      'Agent key is missing. Add `GEMINI_API_KEY`, `OPEN_ROUTER_API_KEY`, or `GROQ_API_KEY` to your environment to enable AI responses.',
+    unavailableMessage:
+      'The assistant is not available right now. For questions, write to {email}.',
     errorMessage:
-      'I could not answer right now. Please try again in a few seconds.',
+      'The assistant could not answer. Your question is still in the text field so you can send it again; if it keeps failing, write to {email}.',
     quickPrompts: [
       'Show me the most relevant projects',
       'How can I contact you quickly?',
@@ -40,6 +40,8 @@ export const uiEn: UiCopy = {
     toDark: 'Switch to dark mode',
     toLight: 'Switch to light mode',
     madeBy: 'Made by',
+    closeNoticeLabel: 'Dismiss notice',
+    preferenceNotSaved: 'Your browser did not allow saving this preference. It applies to this visit only.',
   },
   sections: {
     projects: {

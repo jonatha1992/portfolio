@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
 import { LuMoon, LuSun } from 'react-icons/lu'
 import { useLocale } from '../../context/LocaleContext'
+import { savePreference } from '../../lib/preferences'
+import { useNotices } from '../common/Notices'
 
 const STORAGE_KEY = 'jc-portfolio-theme'
 const darkPreference = window.matchMedia('(prefers-color-scheme: dark)')
 
 export default function ThemeToggle() {
   const { ui } = useLocale()
+  const { notify } = useNotices()
   const [override, setOverride] = useState(document.documentElement.dataset.theme)
   const [systemDark, setSystemDark] = useState(darkPreference.matches)
   const isDark = override === undefined ? systemDark : override === 'dark'
@@ -24,10 +27,8 @@ export default function ThemeToggle() {
     document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme)
     document.querySelector('meta[name="theme-color"]')?.setAttribute('media', theme === 'dark' ? 'all' : 'not all')
     setOverride(theme)
-    try {
-      localStorage.setItem(STORAGE_KEY, theme)
-    } catch (error) {
-      console.warn('Could not save portfolio theme preference', error)
+    if (!savePreference(STORAGE_KEY, theme)) {
+      notify({ id: 'preference', tone: 'info', message: ui.layout.preferenceNotSaved })
     }
   }
 

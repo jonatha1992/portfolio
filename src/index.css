@@ -107,6 +107,19 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .bar nav a:first-child { padding-left: 0; }
 }
 
+.notices { position: fixed; top: 68px; right: var(--assistant-margin); z-index: 60; width: min(360px, calc(100vw - 2 * var(--assistant-margin))); }
+.notices > div { display: grid; gap: 8px; }
+.notices > div + div:not(:empty) { margin-top: 8px; }
+.notice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 4px 4px 4px 14px; border: 1px solid var(--ink); background: var(--bg); font-size: var(--step-small); overflow-wrap: anywhere; }
+.notice > svg { margin-top: 13px; color: var(--accent); }
+.notice--error > svg { color: light-dark(#b42318, #ff9a8f); }
+.notice p { padding: 11px 0; }
+.notice button { display: grid; place-items: center; width: 44px; height: 44px; color: var(--muted); }
+/* A visible notice shortens the chat so it never covers the chat's own controls. */
+:root:has(.notice) .assistant-shell > section { max-height: max(300px, calc(100dvh - var(--notice-room, 240px))); }
+/* The header wraps into two rows on narrow screens. */
+@media (max-width: 598px) { :root { --notice-room: 290px; } .notices { top: 116px; } }
+
 .assistant-shell { right: var(--assistant-margin); bottom: var(--assistant-margin); }
 .assistant-button { display: inline-flex; align-items: center; gap: 8px; height: var(--assistant-height); padding-inline: 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: var(--step-small); font-weight: 500; }
 .assistant-button:active, .theme-toggle:active, .lang-toggle button:active { transform: scale(.97); }
@@ -189,6 +202,8 @@ h2 { font-size: var(--step-head); font-weight: 500; letter-spacing: -0.03em; lin
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .notice { animation: notice-in 220ms var(--ease-out); }
+  @keyframes notice-in { from { opacity: 0; transform: translateY(-8px); } }
   @supports (animation-timeline: view()) {
     .reveal { animation: rise linear forwards; animation-timeline: view(); animation-range: entry 0% entry 40%; }
   }
