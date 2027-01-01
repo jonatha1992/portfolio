@@ -13,6 +13,7 @@ import {
   isPortfolioAgentConfigured,
   type AgentChatMessage,
 } from '../../services/portfolioAgent'
+import { useNotices } from '../common/Notices'
 
 type PortfolioAgentChatProps = {
   locale: Locale
@@ -282,6 +283,8 @@ function createMessage(role: ChatMessage['role'], content: string): ChatMessage 
   }
 }
 
+const NOTICE_ID = 'assistant'
+
 const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) => {
   const [isOpen, setIsOpen] = useState(false)
   const [inputValue, setInputValue] = useState('')
@@ -290,6 +293,10 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
 
   const endOfMessagesRef = useRef<HTMLDivElement | null>(null)
   const isConfigured = useMemo(() => isPortfolioAgentConfigured(), [])
+  const { notify, dismiss } = useNotices()
+
+  const notifyFailure = (message: string) =>
+    notify({ id: NOTICE_ID, tone: 'error', message: message.replace('{email}', content.contact.email) })
 
   useEffect(() => {
     setMessages([getSeedMessage(copy.introMessage)])
@@ -320,14 +327,16 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
       return
     }
 
-    setMessages((prev) => [...prev, createMessage('user', text)])
-    setInputValue('')
-
     if (!isConfigured) {
-      setMessages((prev) => [...prev, createMessage('assistant', copy.missingKeyMessage)])
+      setInputValue(text)
+      notifyFailure(copy.unavailableMessage)
       return
     }
 
+    const question = createMessage('user', text)
+    dismiss(NOTICE_ID)
+    setMessages((prev) => [...prev, question])
+    setInputValue('')
     setIsLoading(true)
 
     try {
@@ -340,8 +349,11 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
 
       setMessages((prev) => [...prev, createMessage('assistant', assistantReply)])
     } catch (error) {
-      console.error('Portfolio assistant error:', error)
-      setMessages((prev) => [...prev, createMessage('assistant', copy.errorMessage)])
+      if (import.meta.env.DEV) console.error('[portfolio-assistant]', error)
+      // The unanswered question goes back to the field so retrying is one tap.
+      setMessages((prev) => prev.filter((message) => message.id !== question.id))
+      setInputValue((current) => current || text)
+      notifyFailure(copy.errorMessage)
     } finally {
       setIsLoading(false)
     }
@@ -357,6 +369,7 @@ const PortfolioAgentChat = ({ locale, content, copy }: PortfolioAgentChatProps) 
   }
 
   const resetChat = () => {
+    dismiss(NOTICE_ID)
     setMessages([getSeedMessage(copy.introMessage)])
     setInputValue('')
   }

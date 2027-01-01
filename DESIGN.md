@@ -49,6 +49,10 @@ Un recruiter entiende en 10 segundos quién es, qué hace y ve proyectos reales.
 ## Prohibido
 Degradados, glassmorphism, emojis como íconos, hero centrado + 3 tarjetas, sombras en tarjetas, chips/pills de colores, Inter, copy genérico, tarjetas anidadas, etiquetas en MAYÚSCULAS con tracking enorme.
 
+## Decisión: avisos
+- Un solo componente (`src/components/common/Notices.tsx`, `useNotices`). Fijo arriba a la derecha, debajo de la barra y por encima del asistente; una superficie con borde `--ink`, sin sombra. Los errores persisten hasta cerrarlos; los informativos se cierran a los 6 s.
+- Cada aviso dice qué pasó y cómo seguir; nunca nombres de variables ni códigos.
+
 ## Decisión: stack de proyectos
 - Lista en línea con salto de línea y separación de 6 × 14 px. Nombres a 14 px e íconos de marca a 16 px en `--muted`, sin viñetas, chips, fondos, bordes ni colores de marca.
 - Máximo cinco tecnologías en destacados y cuatro en la lista compacta. Se comparte el catálogo de íconos con Tecnologías; los alias solo afectan la búsqueda. Si no hay un ícono de marca disponible, se muestra el nombre solo.

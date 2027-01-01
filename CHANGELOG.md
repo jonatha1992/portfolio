@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.13] - 2027-01-01
+- Avisos visibles y accesibles cuando el asistente falla o no está disponible, y cuando el navegador no deja guardar el idioma o el tema.
+- El asistente corta la espera a los 20 segundos y conserva la consulta para reenviarla.
+- El sitio ya no queda en blanco si el navegador bloquea el almacenamiento.
+
+## [1.0.12] - 2026-12-30
+- Se quita el título Data Engineer del perfil, la experiencia y los buscadores; ETL queda como habilidad.
+
 ## [1.0.11] - 2026-12-24
 - Cabeceras de seguridad: CSP sin scripts en línea, HSTS y Referrer-Policy.
 - Dependencias actualizadas por fallas de seguridad.

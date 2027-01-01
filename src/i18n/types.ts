@@ -14,7 +14,7 @@ export type UiCopy = {
     placeholder: string
     sendLabel: string
     loadingLabel: string
-    missingKeyMessage: string
+    unavailableMessage: string
     errorMessage: string
     quickPrompts: string[]
   }
@@ -30,6 +30,8 @@ export type UiCopy = {
     toDark: string
     toLight: string
     madeBy: string
+    closeNoticeLabel: string
+    preferenceNotSaved: string
   }
   sections: {
     projects: {
