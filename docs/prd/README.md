@@ -8,12 +8,12 @@
 | PRD-000 | [Visión de sistema](PRD-000-sistema.md) | Producto completo, usuarios, arquitectura, métricas |
 | PRD-001 | [Contenido bilingüe y tema](PRD-001-contenido-bilingue.md) | ES/EN, modo claro/oscuro, modelo de contenido |
 | PRD-002 | [Proyectos dinámicos](PRD-002-proyectos-dinamicos.md) | Firestore REST, portadas locales, visor de README |
-| PRD-003 | [Asistente IA](PRD-003-asistente-ia.md) | Chat multi-proveedor con fallback |
+| PRD-003 | Asistente IA (retirado) | Fuera de alcance desde 1.0.15 (#42451) |
 | PRD-004 | [SEO, hosting y CI/CD](PRD-004-seo-deploy.md) | Meta tags, Firebase Hosting, GitHub Actions |
 
 ## Estado
 
-Última revisión: 2026-09-21. Rama `main`, commit base `b53554a`.
+Última revisión: 2027-01-02 (#42451).
 
 ## Convenciones
 

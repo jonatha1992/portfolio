@@ -103,7 +103,7 @@ con `AbortController` si el visitante cierra el modal antes de que termine.
 | RNF-01 | Un fallo de red en Firestore o en el README nunca deja la página en blanco | Implementado |
 | RNF-02 | Las imágenes de tarjeta cargan con `loading="lazy"` y spinner de transición | Implementado |
 | RNF-03 | Los modales declaran `role="dialog"` y `aria-modal="true"` | Implementado |
-| RNF-04 | El contenido remoto de Markdown se renderiza sin HTML crudo | Implementado — `react-markdown` sin `rehype-raw` |
+| RNF-04 | El contenido remoto de Markdown se renderiza sin HTML crudo | Histórico — el sitio actual no renderiza Markdown remoto |
 
 ## 8. Criterios de aceptación
 

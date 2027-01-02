@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
 import SiteLayout from './components/layout/SiteLayout'
-import PortfolioAgentChat from './components/chat/PortfolioAgentChat'
 import ProjectStage from './components/projects/ProjectStage'
 import ContactSection from './sections/ContactSection'
 import ExperienceSection from './sections/ExperienceSection'
@@ -58,7 +57,6 @@ function App() {
         <SkillsSection skills={skills} copy={ui.sections.skills} />
         <ContactSection contact={contact} socials={socials} copy={ui.sections.contact} />
       </SiteLayout>
-      <PortfolioAgentChat locale={locale} content={content} copy={ui.chatAgent} />
     </>
   )
 }
