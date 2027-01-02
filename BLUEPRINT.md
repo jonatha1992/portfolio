@@ -1,7 +1,8 @@
 # Portfolio — Jonathan Correa
 
 ## Avisos al visitante — 2027-01-01 (#41255)
-- `NoticeProvider`/`useNotices` (`src/components/common/Notices.tsx`) es el único canal de avisos. El chat no agrega burbujas de error: avisa, devuelve la consulta al campo y corta la espera a los 20 s.
+- #42451 (1.0.15): asistente retirado; el sitio conserva el contacto directo y no integra proveedores de IA en el navegador.
+- `NoticeProvider`/`useNotices` (`src/components/common/Notices.tsx`) es el único canal de avisos.
 - `src/lib/preferences.ts` envuelve `localStorage`: con el almacenamiento bloqueado el sitio funciona y avisa al cambiar idioma o tema.
 
 ## Título profesional — 2026-12-30 (#42386)
@@ -10,7 +11,7 @@
 ## Catálogo estático desde Control Apps — 2026-12-04
 - `prebuild` ejecuta `scripts/sync-projects.mjs`: GET `/v1/projects?destino=portfolio&idioma=es|en`, paginación completa y plazo global de 5 s; `CONTROL_APPS_PUBLIC_URL` configura el host. Si falta, falla o el contrato está vacío/inválido, avisa y conserva los bytes del snapshot.
 - `src/data/projects.json`: 28 proyectos de la fuente de Control Apps, contrastados mediante GET público a Firestore. Textos, tecnologías, demo y repositorio provienen de la fuente; no se escribe Firestore. La fuente histórica sólo tiene ES: se conserva ese texto en EN hasta recibir traducciones de la API, sin inventarlas.
-- `src/services/projects.ts` adapta el snapshot sin requests de catálogo en el navegador. Conserva estados/README históricos en `presentation` y reutiliza portadas reales de `public/assets/projects/` ante el Storage inaccesible. Formularios y asistente sin cambios.
+- `src/services/projects.ts` adapta el snapshot sin requests de catálogo en el navegador. Conserva estados/README históricos en `presentation` y reutiliza portadas reales de `public/assets/projects/` ante el Storage inaccesible.
 - Se elimina el lector REST y sus overrides locales: el snapshot conserva literalmente los tres resúmenes ES/EN visibles en producción (Tecnofusion, Portfolio y Sentinel), sin inventar traducciones. El orden inicial reproduce el orden histórico por segundos de creación, incluyendo empates estables; títulos sin espacios exteriores. La API puede actualizar textos y orden en el siguiente build.
 - Tests de contrato, paginación ES/EN, atomicidad, URL insegura, HTTP, JSON roto, red y timeout con fetch simulado.
 

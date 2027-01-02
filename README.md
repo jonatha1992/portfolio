@@ -11,11 +11,9 @@ URL productiva: <https://portfolio-correa-jonathan.web.app>
 | Framework | React 19 |
 | Lenguaje | TypeScript ~5.9 |
 | Bundler | Vite 7 |
-| Estilos | Tailwind CSS 3 |
-| Markdown | react-markdown + remark-gfm |
+| Estilos | Tailwind CSS 4 |
 | Hosting | Firebase Hosting |
-| Catálogo dinámico | Firestore REST (colección `projects`, lectura pública) |
-| Asistente IA | Gemini · OpenRouter · Groq · OpenAI (llamada directa desde el cliente) |
+| Catálogo | Snapshot de fichas públicas de Control Apps sincronizado en el build |
 
 ## Requisitos
 
@@ -46,62 +44,18 @@ npm run lint
 ```text
 Navegador
   |
-  |-- SPA React 19 + TypeScript (Vite 7, Tailwind 3)
+  |-- SPA React 19 + TypeScript (Vite 7, Tailwind 4)
   |     |-- LocaleContext ---> content.es.ts / content.en.ts   (contenido estático)
   |     |-- useTheme      ---> localStorage                    (preferencia de tema)
-  |     |-- ProjectsSection -> services/firebase.ts            (catálogo dinámico)
-  |     |-- PortfolioAgentChat -> services/portfolioAgent.ts   (chat IA)
-  |
-  |-- Firestore REST  (proyecto tecnofuision-it, colección `projects`, lectura pública)
-  |-- raw.githubusercontent.com  (Markdown de READMEs de cada proyecto)
-  |-- API de IA       (Gemini | OpenRouter | Groq | OpenAI, llamada directa desde el cliente)
+  |     |-- ProjectsSection -> services/projects.ts            (catálogo estático)
+  |     |-- ContactSection   (enlaces directos de contacto)
   |
   Firebase Hosting (proyecto portfolio-correa-jonathan) <- GitHub Actions on push a main
 ```
 
 No hay servidor propio. Todas las integraciones son llamadas del cliente contra APIs públicas o protegidas por security rules. Si Firestore o la API de IA fallan, el sitio sigue funcionando: la sección de proyectos muestra el catálogo estático y el chat informa que el asistente no está disponible.
 
-## Configuración del asistente IA
-
-Crea un archivo `.env` en la raíz del proyecto:
-
-```bash
-# Proveedor preferido (gemini | openrouter | groq | openai)
-VITE_AI_PROVIDER=gemini
-
-# Gemini (default)
-GEMINI_API_KEY=tu_api_key
-# VITE_GEMINI_API_KEY=tu_api_key
-
-# OpenRouter
-OPEN_ROUTER_API_KEY=tu_api_key
-# VITE_OPEN_ROUTER_API_KEY=tu_api_key
-
-# Groq
-GROQ_API_KEY=tu_api_key
-# VITE_GROQ_API_KEY=tu_api_key
-
-# OpenAI
-OPENAI_API_KEY=tu_api_key
-# VITE_OPENAI_API_KEY=tu_api_key
-
-# Key legacy (aplica solo al proveedor preferido)
-# VITE_AI_API_KEY=tu_api_key
-```
-
-**Reglas de fallback:** si el proveedor preferido falla, se reintenta con el resto en el orden `gemini → openrouter → groq → openai`, salteando los que no tengan key. Si no hay ninguna key configurada, el chat muestra un mensaje explicativo y no intenta la llamada.
-
-**Overrides opcionales por proveedor:**
-
-| Variable | Ejemplo |
-|---|---|
-| `VITE_<PROVEEDOR>_MODEL` | `VITE_GEMINI_MODEL=gemini-2.5-flash` |
-| `VITE_<PROVEEDOR>_API_URL` | `VITE_OPEN_ROUTER_API_URL=...` |
-| `VITE_AI_MODEL` / `VITE_AI_API_URL` | Valor compartido para todos |
-
-**⚠ Seguridad:** las llamadas salen directamente del navegador, así que **las API keys quedan expuestas en el bundle de producción** y son legibles por cualquier visitante. La contención son los límites de gasto configurados en cada proveedor. Se recomienda usar keys con cuota baja, preferir proveedores con tier gratuito (Gemini, Groq) y rotarlas periódicamente. El plan a futuro es mover la llamada a un proxy propio (Cloud Function o Worker) con rate limiting.
-
-Ver [PRD-003 — Asistente IA](docs/prd/PRD-003-asistente-ia.md) para detalles completos.
+Para consultas, usá los enlaces directos de la sección Contacto.
 
 ## Proyectos dinámicos
 
@@ -126,7 +80,6 @@ src/
 |-- index.css              Estilos globales
 |-- assets/                Assets del proyecto (imágenes, etc.)
 |-- components/
-|   |-- chat/              Asistente IA (PortfolioAgentChat)
 |   |-- common/            Elementos reutilizables (SectionHeader, Pill, etc.)
 |   |-- layout/            Layout general, header, footer y toggles (tema/idioma)
 |-- context/
@@ -148,8 +101,7 @@ src/
 |   |-- types.ts           Tipo UiCopy
 |-- sections/              Cada bloque de contenido (Hero, Skills, Projects, ...)
 |-- services/
-|   |-- firebase.ts        Lectura Firestore REST, transformación de documentos
-|   |-- portfolioAgent.ts  Lógica del asistente IA (proveedores, fallback, prompt)
+|   |-- projects.ts        Adapta el snapshot local de proyectos
 public/
 |-- assets/
 |   |-- profile/           Foto del perfil (jonathan-correa.jpg)
@@ -159,7 +111,7 @@ public/
 ## Personalización
 
 - **Contenido del perfil:** edita `src/data/content.es.ts` (español) y `src/data/content.en.ts` (inglés). Los tipos en `src/data/types.ts` fuerzan la misma estructura en ambos idiomas — si falta una clave en uno de los dos, `npm run build` falla.
-- **Copys de interfaz:** edita `src/i18n/ui.es.ts` y `src/i18n/ui.en.ts`. Controlan navegación, títulos de sección, CTAs, labels y textos del asistente.
+- **Copys de interfaz:** edita `src/i18n/ui.es.ts` y `src/i18n/ui.en.ts`. Controlan navegación, títulos de sección, CTAs y etiquetas.
 - **Foto de perfil:** reemplaza `public/assets/profile/jonathan-correa.jpg`.
 - **Contacto:** actualiza email, teléfono, LinkedIn, GitHub y enlace al CV en el contenido del idioma correspondiente.
 
@@ -189,7 +141,6 @@ Documentación operativa:
 | [PRD-000 — Visión de sistema](docs/prd/PRD-000-sistema.md) | Producto completo, usuarios, arquitectura, métricas |
 | [PRD-001 — Contenido bilingüe](docs/prd/PRD-001-contenido-bilingue.md) | ES/EN, modo claro/oscuro, modelo de contenido |
 | [PRD-002 — Proyectos dinámicos](docs/prd/PRD-002-proyectos-dinamicos.md) | Firestore REST, portadas locales, visor de README |
-| [PRD-003 — Asistente IA](docs/prd/PRD-003-asistente-ia.md) | Chat multi-proveedor con fallback |
 | [PRD-004 — SEO, hosting y CI/CD](docs/prd/PRD-004-seo-deploy.md) | Meta tags, Firebase Hosting, GitHub Actions |
 | [README_DEPLOY.md](README_DEPLOY.md) | Comandos de deploy manual y checklist |
 | [CONFIGURAR_GITHUB_SECRET.md](CONFIGURAR_GITHUB_SECRET.md) | Carga de secretos de GitHub Actions |
@@ -198,6 +149,5 @@ Documentación operativa:
 
 ## Deuda conocida
 
-1. **API keys de IA en el bundle del cliente (P1)** — las llamadas a los proveedores salen directamente del navegador, por lo que las keys son legibles por cualquier visitante. Mitigación vigente: keys con cuota baja y rotación. Plan: mover la llamada a un proxy propio (Cloud Function o Worker) con rate limiting. ([PRD-003 §7](docs/prd/PRD-003-asistente-ia.md))
-2. **Copys de UI hardcodeados por idioma (P2)** — los mensajes de carga y error del visor de README en `src/sections/ProjectsSection.tsx`, y el label de rol en `src/services/firebase.ts`, se arman con ternarios `locale === 'es'` en vez de salir de `src/i18n/ui.*.ts`. ([PRD-001 §7](docs/prd/PRD-001-contenido-bilingue.md))
-3. **Los proyectos de Firestore pierden `highlights` (P2)** — el documento no tiene ese campo, así que el transform lo deja en `[]` y las tarjetas dinámicas quedan menos ricas que las estáticas. ([PRD-002 §9](docs/prd/PRD-002-proyectos-dinamicos.md))
+1. **Copys de UI hardcodeados por idioma (P2)** — los mensajes de carga y error del visor de README en `src/sections/ProjectsSection.tsx`, y el label de rol en `src/services/firebase.ts`, se arman con ternarios `locale === 'es'` en vez de salir de `src/i18n/ui.*.ts`. ([PRD-001 §7](docs/prd/PRD-001-contenido-bilingue.md))
+2. **Los proyectos de Firestore pierden `highlights` (P2)** — el documento no tiene ese campo, así que el transform lo deja en `[]` y las tarjetas dinámicas quedan menos ricas que las estáticas. ([PRD-002 §9](docs/prd/PRD-002-proyectos-dinamicos.md))

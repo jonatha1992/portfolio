@@ -4,20 +4,6 @@ export type NavCopy = { id: string; label: string }
 
 export type UiCopy = {
   navigation: NavCopy[]
-  chatAgent: {
-    openLabel: string
-    closeLabel: string
-    title: string
-    subtitle: string
-    clearLabel: string
-    introMessage: string
-    placeholder: string
-    sendLabel: string
-    loadingLabel: string
-    unavailableMessage: string
-    errorMessage: string
-    quickPrompts: string[]
-  }
   hero: {
     linkedinCta: string
     githubCta: string

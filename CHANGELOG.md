@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.0.15] - 2027-01-02
+- Se retira el asistente de IA y sus integraciones; se conservan los enlaces de contacto directo.
+- El contenido vuelve a ocupar toda la altura en pantallas angostas.
+
 ## [1.0.14] - 2027-01-01
 - Ícono en el correo de contacto.
 
