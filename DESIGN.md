@@ -25,7 +25,7 @@ Un recruiter entiende en 10 segundos quién es, qué hace y ve proyectos reales.
 - El tema inicial sigue `prefers-color-scheme`. La elección manual se guarda en `localStorage` y se aplica con `data-theme` en `<html>` antes del primer pintado. `color-scheme` adapta la interfaz nativa y `theme-color` acompaña el tema. Las portadas y capturas no se invierten.
 - Tipografía: Work Sans 300/400/500/600, una sola familia. Escala compacta (Jonatan: «está todo muy grande»). Base 16px, line-height 1.6. Nombre hero `clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem)` peso 500. Rol `clamp(1.125rem, 1rem + .5vw, 1.375rem)`. Títulos de sección `clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem)` peso 500. Títulos de proyecto 1.25rem peso 500. Metadatos y stack 14px. Email de contacto `clamp(1.125rem, 1rem + .8vw, 1.5rem)`.
 - Espaciado: gutter `clamp(20px, 4vw, 64px)`; separación entre secciones `clamp(56px, 8vh, 96px)`; hero `clamp(32px, 7vh, 72px)` arriba y abajo; barra 60px; botones 44px de alto, padding 0 18px; columna de lectura máx 680px; grilla del escenario `42fr 58fr`.
-- Radios: 0 salvo el monograma (6px), el botón del asistente (999px) y los retratos circulares. Sin sombras en tarjetas. El monograma lleva borde de 1,5px y el proyecto activo conserva su indicador.
+- Radios: 0 salvo el monograma (6px) y los retratos circulares. Sin sombras en tarjetas. El monograma lleva borde de 1,5px y el proyecto activo conserva su indicador.
 - Movimiento: entrada fade+translateY(20px) 700ms `cubic-bezier(.23,1,.32,1)`, solo bajo `prefers-reduced-motion: no-preference`; botones `scale(.97)` al presionar; hover solo con `(hover:hover) and (pointer:fine)`. El contenido NUNCA puede quedar invisible si el observer no dispara (fallback sin JS visible).
 
 ## Orden de secciones
@@ -40,7 +40,6 @@ Un recruiter entiende en 10 segundos quién es, qué hace y ve proyectos reales.
 9. Footer mínimo: © y versión (VersionBadge).
 
 ## Componentes y reglas
-- Asistente: botón flotante de 44px de alto, radio 999px, fondo `--ink`, texto `--bg`, ícono lineal y etiqueta «Asistente» / «Assistant». En ≤960px, el contenido se desplaza por encima de la zona flotante; `main` reserva 60px abajo (44px de botón + 16px de margen).
 - Marca en navegador y al compartir: favicon SVG adaptado al esquema del sistema, favicon PNG de 512×512 y Apple Touch Icon de 180×180 con el monograma en claro sobre tinta. La vista previa `og-image.png` (1200×630) conserva la paleta clara, el retrato circular, el monograma, el nombre, el rol y el dominio, en Work Sans.
 - Descripciones completas; si hace falta recortar, `line-clamp: 3` en CSS, nunca `slice()+'...'`.
 - Imágenes: WebP 1200x750 + `-600`, `width/height` explícitos, `loading="lazy"` salvo la primera; `alt` con el nombre del proyecto. Portadas IA marcadas «Imagen ilustrativa» en el pie del escenario.
@@ -50,7 +49,8 @@ Un recruiter entiende en 10 segundos quién es, qué hace y ve proyectos reales.
 Degradados, glassmorphism, emojis como íconos, hero centrado + 3 tarjetas, sombras en tarjetas, chips/pills de colores, Inter, copy genérico, tarjetas anidadas, etiquetas en MAYÚSCULAS con tracking enorme.
 
 ## Decisión: avisos
-- Un solo componente (`src/components/common/Notices.tsx`, `useNotices`). Fijo arriba a la derecha, debajo de la barra y por encima del asistente; una superficie con borde `--ink`, sin sombra. Los errores persisten hasta cerrarlos; los informativos se cierran a los 6 s.
+- En ≤960px, `.page` ocupa `100dvh` y el contenido termina con 32px de separación antes del pie.
+- Un solo componente (`src/components/common/Notices.tsx`, `useNotices`). Fijo arriba a la derecha, a 16px del borde derecho y debajo de la barra; una superficie con borde `--ink`, sin sombra. Los errores persisten hasta cerrarlos; los informativos se cierran a los 6 s.
 - Cada aviso dice qué pasó y cómo seguir; nunca nombres de variables ni códigos.
 
 ## Decisión: stack de proyectos

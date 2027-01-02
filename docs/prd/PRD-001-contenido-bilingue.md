@@ -25,7 +25,7 @@ Dos capas distintas, con propósitos distintos:
 | Capa | Archivos | Contiene |
 |---|---|---|
 | Contenido del perfil | `src/data/content.es.ts`, `content.en.ts` | Datos personales, skills, proyectos, logros, experiencia, formación, certificaciones, artículos, timeline, contacto, redes |
-| Copys de interfaz | `src/i18n/ui.es.ts`, `ui.en.ts` | Navegación, títulos de sección, CTAs, labels, textos del asistente |
+| Copys de interfaz | `src/i18n/ui.es.ts`, `ui.en.ts` | Navegación, títulos de sección, CTAs, etiquetas |
 
 Ambas capas están tipadas: `ProfileContent` en `src/data/types.ts` y `UiCopy` en `src/i18n/types.ts`.
 El tipo es el contrato — si un idioma pierde una clave, el build falla.
@@ -39,7 +39,7 @@ El tipo es el contrato — si un idioma pierde una clave, el build falla.
 | RF-01 | El idioma inicial se resuelve por prioridad: `localStorage` → idioma del navegador → `es` | P0 | Implementado |
 | RF-02 | La preferencia de idioma persiste bajo la clave `jc-portfolio-locale` | P0 | Implementado |
 | RF-03 | Un toggle en el header cambia el idioma sin recargar la página | P0 | Implementado |
-| RF-04 | El cambio de idioma actualiza contenido, copys de UI y el contexto del asistente IA | P0 | Implementado |
+| RF-04 | El cambio de idioma actualiza contenido y copys de UI | P0 | Implementado |
 | RF-05 | El sitio ofrece modo claro y oscuro, con toggle en el header | P1 | Implementado |
 | RF-06 | La preferencia de tema persiste entre visitas | P1 | Implementado |
 | RF-07 | Ambos idiomas exponen exactamente la misma estructura de contenido | P0 | Implementado vía tipos |
@@ -56,7 +56,7 @@ El tipo es el contrato — si un idioma pierde una clave, el build falla.
 
 - **CA-01** — Con `localStorage` vacío y navegador en inglés, la primera carga muestra el sitio en
   inglés.
-- **CA-02** — Al alternar idioma, una pregunta al asistente IA se responde en el nuevo idioma.
+- **CA-02** — Al alternar idioma, cambian los textos de Contacto y se conserva el enlace de correo.
 - **CA-03** — Agregar una clave a `content.es.ts` sin agregarla a `content.en.ts` rompe `npm run build`.
 - **CA-04** — Recargar la página conserva idioma y tema elegidos.
 

@@ -7,27 +7,6 @@ export const uiEn: UiCopy = {
     { id: 'experiencia', label: 'Experience' },
     { id: 'contacto', label: 'Contact' },
   ],
-  chatAgent: {
-    openLabel: 'Assistant',
-    closeLabel: 'Close assistant',
-    title: 'AI Assistant',
-    subtitle: 'I can guide visitors through this portfolio.',
-    clearLabel: 'Reset chat',
-    introMessage:
-      'Hi, I am your assistant. I can guide you through the site and answer questions about experience, projects, and contact details.',
-    placeholder: 'Type your question...',
-    sendLabel: 'Send',
-    loadingLabel: 'Thinking...',
-    unavailableMessage:
-      'The assistant is not available right now. For questions, write to {email}.',
-    errorMessage:
-      'The assistant could not answer. Your question is still in the text field so you can send it again; if it keeps failing, write to {email}.',
-    quickPrompts: [
-      'Show me the most relevant projects',
-      'How can I contact you quickly?',
-      'What is your Python and ETL experience?',
-    ],
-  },
   hero: {
     linkedinCta: 'LinkedIn',
     githubCta: 'GitHub',

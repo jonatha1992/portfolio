@@ -42,9 +42,6 @@
   --step-lead: 1.25rem;
   --step-head: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
   --gutter: clamp(20px, 4vw, 64px);
-  --assistant-height: 44px;
-  --assistant-margin: 16px;
-  --assistant-space: calc(var(--assistant-height) + var(--assistant-margin));
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   font-family: var(--font-body);
   color-scheme: light dark;
@@ -107,7 +104,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .bar nav a:first-child { padding-left: 0; }
 }
 
-.notices { position: fixed; top: 68px; right: var(--assistant-margin); z-index: 60; width: min(360px, calc(100vw - 2 * var(--assistant-margin))); }
+.notices { --notice-margin: 16px; position: fixed; top: 68px; right: var(--notice-margin); z-index: 60; width: min(360px, calc(100vw - 2 * var(--notice-margin))); }
 .notices > div { display: grid; gap: 8px; }
 .notices > div + div:not(:empty) { margin-top: 8px; }
 .notice { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 4px 4px 4px 14px; border: 1px solid var(--ink); background: var(--bg); font-size: var(--step-small); overflow-wrap: anywhere; }
@@ -115,14 +112,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .notice--error > svg { color: light-dark(#b42318, #ff9a8f); }
 .notice p { padding: 11px 0; }
 .notice button { display: grid; place-items: center; width: 44px; height: 44px; color: var(--muted); }
-/* A visible notice shortens the chat so it never covers the chat's own controls. */
-:root:has(.notice) .assistant-shell > section { max-height: max(300px, calc(100dvh - var(--notice-room, 240px))); }
 /* The header wraps into two rows on narrow screens. */
-@media (max-width: 598px) { :root { --notice-room: 290px; } .notices { top: 116px; } }
+@media (max-width: 598px) { .notices { top: 116px; } }
 
-.assistant-shell { right: var(--assistant-margin); bottom: var(--assistant-margin); }
-.assistant-button { display: inline-flex; align-items: center; gap: 8px; height: var(--assistant-height); padding-inline: 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: var(--step-small); font-weight: 500; }
-.assistant-button:active, .theme-toggle:active, .lang-toggle button:active { transform: scale(.97); }
+.theme-toggle:active, .lang-toggle button:active { transform: scale(.97); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; font: inherit; font-weight: 500; font-size: 1rem; text-decoration: none; background: var(--accent); color: var(--accent-ink); border: 0; transition: transform 160ms var(--ease-out), background-color 160ms ease; }
 .btn:active { transform: scale(0.97); }
@@ -152,7 +145,7 @@ h2 { font-size: var(--step-head); font-weight: 500; letter-spacing: -0.03em; lin
 .work-item.is-active h3 { color: var(--accent); }
 .work-item .shot { display: none; }
 .links { margin-top: 10px; display: flex; gap: 0 18px; flex-wrap: wrap; }
-.links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+.links a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-weight: 500; }
 .all-link { display: inline-flex; align-items: center; min-height: 48px; margin-top: 18px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-align: left; }
 
 .compact { margin-top: 28px; }
@@ -219,9 +212,8 @@ h2 { font-size: var(--step-head); font-weight: 500; letter-spacing: -0.03em; lin
 }
 
 @media (max-width: 960px) {
-  /* Keep scrollable text above the floating assistant, even mid-scroll. */
-  .page { grid-template-columns: 1fr; min-height: 0; height: calc(100dvh - var(--assistant-space)); overflow: auto; scroll-padding-top: 60px; }
-  main { padding-bottom: var(--assistant-space); }
+  .page { grid-template-columns: 1fr; min-height: 0; height: 100dvh; overflow: auto; scroll-padding-top: 60px; }
+  main { padding-bottom: 32px; }
   .stage { display: none; }
   .hero .portrait { display: block; }
   .read { max-width: none; }

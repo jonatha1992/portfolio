@@ -33,7 +33,6 @@ Que el sitio sea indexable y se vea bien al compartirlo, y que publicar sea un `
 |---|---|---|---|
 | RF-08 | Cada push a `main` construye y publica en Firebase Hosting, canal `live` | P0 | Implementado |
 | RF-09 | El workflow se puede disparar a mano (`workflow_dispatch`) | P2 | Implementado |
-| RF-10 | El build falla explícitamente si no hay ninguna API key de IA configurada | P1 | Implementado — paso *Verify AI keys* |
 | RF-11 | Las rutas desconocidas reescriben a `/index.html` (SPA) | P0 | Implementado |
 | RF-12 | El deploy manual sigue disponible (`npm run build && firebase deploy --only hosting`) | P2 | Implementado |
 
@@ -44,21 +43,14 @@ Que el sitio sea indexable y se vea bien al compartirlo, y que publicar sea un `
 | RNF-01 | Imágenes, JS y CSS con caché inmutable | `max-age=31536000` | Implementado |
 | RNF-02 | Cabeceras de seguridad en todas las respuestas | `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `X-XSS-Protection: 1; mode=block` | Implementado |
 | RNF-03 | El build de CI usa Node 20 con caché de npm e instalación reproducible (`npm ci`) | — | Implementado |
-| RNF-04 | Ninguna key de IA aparece en los logs del workflow | — | Implementado — pasan por `secrets` |
+| RNF-04 | El build no depende de variables de IA | — | Implementado |
 
 ## 6. Secretos de GitHub Actions
 
 | Secreto | Obligatorio | Uso |
 |---|---|---|
 | `FIREBASE_SERVICE_ACCOUNT_PORTFOLIO_CORREA_JONATHAN` | Sí | Autenticación del deploy a Hosting |
-| `VITE_GEMINI_API_KEY` o `GEMINI_API_KEY` | Al menos una del grupo IA | Chat con Gemini |
-| `VITE_OPEN_ROUTER_API_KEY` u `OPEN_ROUTER_API_KEY` | ídem | Chat con OpenRouter |
-| `VITE_GROQ_API_KEY` o `GROQ_API_KEY` | ídem | Chat con Groq |
-| `VITE_OPENAI_API_KEY` u `OPENAI_API_KEY` | ídem | Chat con OpenAI |
-| `VITE_AI_API_KEY` | ídem (legacy) | Key única para el proveedor preferido |
-| `VITE_AI_PROVIDER` | No | Proveedor preferido; por defecto `gemini` |
 
-El paso *Verify AI keys* corta el workflow con `::error::` si el grupo IA queda vacío.
 
 ## 7. Estado del dominio de SEO
 
@@ -88,7 +80,7 @@ entradas, todas verificadas contra las secciones reales (`#inicio`, `#habilidade
 ## 8. Criterios de aceptación
 
 - **CA-01** — Un push a `main` deja el sitio actualizado en producción sin intervención manual.
-- **CA-02** — Un workflow sin ningún secreto de IA falla en *Verify AI keys*, antes del build.
+- **CA-02** — El build no necesita secretos de proveedores de IA.
 - **CA-03** — `https://<dominio>/robots.txt` y `https://<dominio>/sitemap.xml` responden 200 y
   referencian ese mismo dominio.
 - **CA-04** — Compartir la URL en LinkedIn muestra título, descripción e imagen correctos.
