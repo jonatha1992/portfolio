@@ -178,7 +178,7 @@ h2 { font-size: var(--step-head); font-weight: 500; letter-spacing: -0.03em; lin
 .stack-table dd { margin: 0; }
 .tech-list { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; }
 .tech-list li { display: inline-flex; align-items: center; gap: 6px; }
-.contact dt svg, .btn svg { flex: none; width: 1.05em; height: 1.05em; }
+.contact dt svg, .contact .mail svg, .btn svg { flex: none; width: 1.05em; height: 1.05em; }
 .tech-list svg { flex: none; color: var(--muted); }
 .tech-list.project-stack { display: inline-flex; gap: 6px 14px; max-width: 100%; color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
 .contact dt { display: inline-flex; align-items: center; gap: 8px; }
@@ -186,7 +186,7 @@ h2 { font-size: var(--step-head); font-weight: 500; letter-spacing: -0.03em; lin
 .contact { background: var(--surface); margin: 0 calc(var(--gutter) * -1); padding: clamp(56px, 8vh, 96px) var(--gutter); }
 .contact .prompt { max-width: 26ch; font-size: var(--step-lead); font-weight: 500; letter-spacing: 0; line-height: 1.3; }
 .contact .prompt span { display: block; margin-bottom: 4px; color: var(--muted); }
-.contact .mail { display: inline-flex; align-items: center; min-height: 44px; margin-top: 28px; font-size: clamp(1.125rem, 1rem + 0.8vw, 1.5rem); font-weight: 400; letter-spacing: -0.02em; text-underline-offset: 6px; overflow-wrap: anywhere; }
+.contact .mail { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 28px; font-size: clamp(1.125rem, 1rem + 0.8vw, 1.5rem); font-weight: 400; letter-spacing: -0.02em; text-underline-offset: 6px; overflow-wrap: anywhere; }
 .contact dl { margin-top: 40px; display: grid; }
 .contact dl > div { display: grid; grid-template-columns: 9rem 1fr; gap: 0 28px; }
 .contact dt { padding-top: 10px; font-size: var(--step-small); color: var(--muted); }
