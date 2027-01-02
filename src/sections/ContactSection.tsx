@@ -1,7 +1,7 @@
 import type { ProfileContent } from '../data/types'
 import type { UiCopy } from '../i18n'
 import { FaGithub, FaLinkedin } from 'react-icons/fa6'
-import { TbFileCv, TbPhone } from 'react-icons/tb'
+import { TbFileCv, TbMail, TbPhone } from 'react-icons/tb'
 import { hasLink } from '../lib/utils'
 
 type ContactSectionProps = {
@@ -18,7 +18,7 @@ const ContactSection = ({ contact, socials, copy }: ContactSectionProps) => (
       <span>{copy.question}</span>
       {contact.availabilityNote}
     </h2>
-    <a className="mail reveal" href={`mailto:${contact.email}`}>{contact.email}</a>
+    <a className="mail reveal" href={`mailto:${contact.email}`}><TbMail aria-hidden="true" focusable="false" />{contact.email}</a>
     <dl className="reveal">
       <div>
         <dt><TbPhone aria-hidden="true" focusable="false" />{copy.phoneLabel}</dt>
