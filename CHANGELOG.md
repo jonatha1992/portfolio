@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.0.14] - 2027-01-01
+- Ícono en el correo de contacto.
+
 ## [1.0.13] - 2027-01-01
 - Avisos visibles y accesibles cuando el asistente falla o no está disponible, y cuando el navegador no deja guardar el idioma o el tema.
 - El asistente corta la espera a los 20 segundos y conserva la consulta para reenviarla.
